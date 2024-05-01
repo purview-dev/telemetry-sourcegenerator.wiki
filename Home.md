@@ -14,7 +14,7 @@ For more information see:
 * [Activities](Activities.md) generation target
 * [Logging](Logging.md) generation target
 * [Metrics](Metrics.md) generation target
-* [Multi-Targeting](Multi-Targetting.md) information
+* [Multi-Targeting](Multi-Targeting.md) information
 * [Generation](Generation.md) options
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
@@ -27,7 +27,7 @@ The documentation for each generation target ([activity](Activities.md), [loggin
 
 By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection`. More details can be found in [Generation](Generation.md).
 
-> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targetting](MULTITARGETTING.md).
+> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](Multi-Targeting.md).
 > In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 
 An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder.
@@ -141,12 +141,12 @@ interface IMeterTelemetry
 
 More information can be found [here](Metrics.md).
 
-## Multi-Targetting
+## Multi-Targeting
 
-In this example, all method-based targets are explicitly set as inferring their usage is not support when using multi-targetting.
+In this example, all method-based targets are explicitly set as inferring their usage is not support when using multi-targeting.
 
 ```csharp
-[ActivitySource("multi-targetting")]
+[ActivitySource("multi-targeting")]
 [Logger]
 [Meter]
 interface IServiceTelemetry
@@ -168,4 +168,4 @@ interface IServiceTelemetry
 }
 ```
 
-More information can be found [here](MULTITARGETTING.md).
+More information can be found [here](Multi-Targettng.md).
