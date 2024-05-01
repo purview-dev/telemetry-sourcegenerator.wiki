@@ -11,7 +11,7 @@ Use the latest version available on [NuGet](https://www.nuget.org/packages/Purvi
 
 For more information see:
 
-* [Activities](Activities.md) generation target
+* [Activities](./Activities) generation target
 * [Logging](Logging.md) generation target
 * [Metrics](Metrics.md) generation target
 * [Multi-Targeting](Multi-Targeting.md) information
