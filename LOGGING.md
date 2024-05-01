@@ -1,7 +1,3 @@
-# Logging
-
-Back to [README.md](../README.md).
-
 ## Basics
 
 The types are hosted within the `Purview.Telemetry.Logging` namespace.

@@ -1,7 +1,3 @@
-# Generation Options
-
-Back to [README.md](../README.md).
-
 ## Basics
 
 The class name is generated from the parent interface with any initial `I` removed. I.e. `ICacheServiceTelemetry` would become `CacheServiceTelemetry`. Then `Core` is appended, so the final result would be a class named `CacheServiceTelemetryCore`.

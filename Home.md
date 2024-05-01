@@ -1,4 +1,4 @@
-# Home
+# Purview Telemetry Source Generator
 
 Generates [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [High-performance logging](https://learn.microsoft.com/en-us/dotnet/core/extensions/high-performance-logging) and [Metrics](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based on methods on an interface, this enables fast iteration cycles and substitutes for testing.
 
@@ -11,11 +11,11 @@ Use the latest version available on [NuGet](https://www.nuget.org/packages/Purvi
 
 For more information see:
 
-* [Activities](ACTIVITIES.md) generation target
-* [Logging](LOGGING.md) generation target
-* [Metrics](METRICS.md) generation target
-* [Multi-Targeting](MULTITARGETING.md) information
-* [Generation](GENERATION.md) options
+* [Activities](Activities.md) generation target
+* [Logging](Logging.md) generation target
+* [Metrics](Metrics.md) generation target
+* [Multi-Targeting](Multi-Targetting.md) information
+* [Generation](Generation.md) options
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
 
@@ -23,9 +23,9 @@ All marker attributes are generated as conditional, meaning they will not be pre
 
 The following examples all contain explicit definitions, meaning each example explicitly applies the appropriate attributes. Inferring certain actions or values is also supported and will be detailed in each sub-section.
 
-The documentation for each generation target ([activity](ACTIVITIES.md), [logging](LOGGING.md) and [metrics](METRICS.md)) contains information on what can be inferred.
+The documentation for each generation target ([activity](Activities.md), [logging](Logging.md) and [metrics](Metrics.md)) contains information on what can be inferred.
 
-By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection`. More details can be found in [Generation](GENERATION.md).
+By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection`. More details can be found in [Generation](Generation.md).
 
 > You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targetting](MULTITARGETTING.md).
 > In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
@@ -63,7 +63,7 @@ interface IActivityTelemetry
 }
 ```
 
-More information can be found [here](ACTIVITIES.md).
+More information can be found [here](Activities.md).
 
 ### Logging
 
@@ -91,7 +91,7 @@ interface ILoggingTelemetry
 }
 ```
 
-More information can be found [here](LOGGING.md).
+More information can be found [here](Logging.md).
 
 ### Metrics
 
@@ -139,7 +139,7 @@ interface IMeterTelemetry
 }
 ```
 
-More information can be found [here](METRICS.md).
+More information can be found [here](Metrics.md).
 
 ## Multi-Targetting
 

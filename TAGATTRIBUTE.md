@@ -1,10 +1,6 @@
-# Tagging Parameters
-
-Back to [README.md](../README.md).
-
 ## Basics
 
-The `TagAttribute` type is hosted within the `Purview.Telemetry` namespace. It is used within [Activity](ACTIVITIES.md) and [Metric](METRICS.md) generation to determine how parameters are used within the parent generation target.
+The `TagAttribute` type is hosted within the `Purview.Telemetry` namespace. It is used within [Activity](Activities.md) and [Metric](Metrics.md) generation to determine how parameters are used within the parent generation target.
 
 ### TagAttribute
 

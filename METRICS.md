@@ -1,7 +1,3 @@
-# Metrics
-
-Back to [README.md](../README.md).
-
 ## Basics
 
 The types are hosted within the `Purview.Telemetry.Metrics` namespace, with the exception of the `TagAttribute` which is defined within `Purview.Telemetry`.
