@@ -32,7 +32,7 @@ The measurement type used by the meter must be one of the following: `byte`, `sh
 
 This is determined by decorating the desired parameter with the `InstrumentMeasurementAttribute`.
 
-#### AutoCount, Counter, Histogram and Up/Down Counter
+#### AutoCounter, Counter, Histogram and Up/Down Counter
 
 All of these counters types require a measurement parameter, with the exception of the counter when `AutoCounterAttribute` is present, or `CounterAttribute.AutoIncrement` is set to true.
 
@@ -44,7 +44,7 @@ When using `AutoCounterAttribute` or `CounterAttribute.AutoIncrement`, the meter
 
 Observable meter types must always have a `System.Func<T>` with one of the supported instrument types.
 
-However, you may also use [Measurement<&lt;T&gt;>](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.measurement-1) where `T` is one of the support instrument types.
+However, you may also use [Measurement&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.measurement-1) where `T` is one of the support instrument types.
 
 You can provide multiple values at once using `IEnumerable<Measurement<T>>`, again `T` must be one of valid measurement types.
 
