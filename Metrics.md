@@ -63,7 +63,7 @@ void UpDownCounter(Func<IEnumerable<Measurement<int>>> func);
 
 #### Tags
 
-Other parameters on the method can be used as tags. This is implicit for non-measurement values, but can also be explicitly set to control generation through the use of the [TagAttribute](TagAttribute.md).
+Other parameters on the method can be used as tags. This is implicit for non-measurement values, but can also be explicitly set to control generation through the use of the [TagAttribute](./TagAttribute).
 
 ## Types
 

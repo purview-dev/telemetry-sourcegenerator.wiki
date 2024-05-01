@@ -103,7 +103,7 @@ However, any non-decorated parameter can be treated as either a tag or baggage b
 * `ActivitySourceAttribute.DefaultToTags` on the interface to default to using tags (`true`) or baggage (`false`). The default is `true`.
 * `ActivitySourceGenerationAttribute.DefaultToTags` on the assembly to default to using tags (`true`) or baggage (`false`). The default is `true`.
 
-See also the [TagAttribute](TagAttribute.md) and `BaggageAttribute` further down.
+See also the [TagAttribute](./TagAttribute) and `BaggageAttribute` further down.
 
 ## Types
 
