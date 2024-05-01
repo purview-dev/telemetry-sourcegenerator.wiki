@@ -17,9 +17,9 @@ During the initialisation of the class you can implement a partial method used t
 
 The signature is: `partial void PopulateMeterTags(System.Collections.Generic.Dictionary<string, object?> meterTags)`. You can add you custom tags to the `meterTags` to enable all meters created to include these tags.
 
-### Meter Types
+### Instrument Types
 
-There are several supported meter types: counter, histogram, up-down counter, observable counter, observable gauge and observable up-down counter. Each are determined by the corresponding attribute:
+There are several supported instrument types: counter, histogram, up-down counter, observable counter, observable gauge and observable up-down counters. Each are determined by the corresponding attribute:
 
 * `AutoCounterAttribute` and `CounterAttribute` generates the [Counter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.counter-1) instrument.
 * `HistogramAttribute` generates the [Histogram&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.histogram-1) instrument.
@@ -31,6 +31,14 @@ There are several supported meter types: counter, histogram, up-down counter, ob
 The measurement type used by the meter must be one of the following: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`.
 
 This is determined by decorating the desired parameter with the `InstrumentMeasurementAttribute`.
+
+#### Inferring The Measuring Value
+
+Inferring the instrument measurement value is supported in the following cases:
+
+For `CounterAttribute` (when `AutoIncrement` is `false`), `HistogramAttribute` and `UpDownCounterAttribute` where the first parameter is used matching the requirement measurement types and not defined as a tag or baggage.
+
+Additionally, `ObservableCounterAttribute`, `ObservableGaugeAttribute` and `ObservableUpDownCounterAttribute` measurement parameter inferring is supported when a corresponding `Func<T>`, `Func<Measurement<T>>` or `Func<IEnumerable<Measurement<T>>>` is found.
 
 #### AutoCounter, Counter, Histogram and Up/Down Counter
 
@@ -66,6 +74,37 @@ void UpDownCounter(Func<IEnumerable<Measurement<int>>> func);
 Other parameters on the method can be used as tags. This is implicit for non-measurement values, but can also be explicitly set to control generation through the use of the [TagAttribute](./TagAttribute).
 
 ## Types
+
+### MeterAttribute
+
+Defines and controls the generation of meters and instruments on an interface, overriding any assembly level defaults.
+
+| Name | Type | Description |
+| -- | -- | -- |
+| `Name` | `string?` | Optionally defines the name of the meter, used to group instruments. If no name is specified, defaults to the name of the interface within the starting `I`. Defaults to `null`. |
+| `InstrumentPrefix` | `string?` | Determines the prefix to use when generating the name of the instrument. Defaults to `null`. |
+| `IncludeAssemblyInstrumentPrefix` | `bool` | Determines if the `MeterGenerationAttribute.InstrumentPrefix` prefix is included as part of the instrument name generation. Defaults to `true`. |
+| `LowercaseInstrumentName` | `bool` | Determines if the name of the instrument, including any prefix information, is lower-cased. Defaults to `true`. |
+| `LowercaseTagKeys` | `bool` | Determines if any tags have their name's lowercased. Defaults to `true`. |
+
+### MeterGenerationAttribute
+
+Controls defaults of meter and instrument generation at the assembly level.
+
+| Name | Type | Description |
+| -- | -- | -- |
+| `InstrumentPrefix` | `string?` | Determines the prefix to use when generating the name of the instrument. Defaults to `null`. |
+| `InstrumentSeparator` | `string?` | Determines the separator to use when generating prefixes. Defaults to `.`. |
+| `LowercaseInstrumentName` | `bool` | Determines if the name of the instrument, including any prefix information, is lower-cased. Defaults to `true`. |
+| `LowercaseTagKeys` | `bool` | Determines if any tags have their name's lowercased. Defaults to `true`. |
+
+### InstrumentMeasurementAttribute
+
+Defines the parameter used as the instrument measurement value. Not supported when using `AutoCounterAttribute` or when `CounterAttribute.AutoIncrement` is true.
+
+## Instrument Definition Attributes
+
+The following attributes are used on methods to define the type of instruments to generate.
 
 ### AutoCounterAttribute
 
