@@ -168,4 +168,4 @@ interface IServiceTelemetry
 }
 ```
 
-More information can be found [here](./Multi-Targettng).
+More information can be found [here](./Multi-Targeting).
