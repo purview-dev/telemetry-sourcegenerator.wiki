@@ -4,4 +4,4 @@ You may also specify a combination of activity, logging or metric target generat
 
 Generation does not support multiple targets. A log method for example may not also be an activity-based or metric target.
 
-Multiple targets will generate the [`TSG1002`](./Diagnostics) diagnostic, and a method that does not contain a any generation target attribute, or the excluded attribute will result in the [`TSG1001`](./Diagnostics) diagnostic.
+Multiple targets will generate the [`TSG1002`](./Diagnostics#General) diagnostic, and a method that does not contain a any generation target attribute, or the excluded attribute will result in the [`TSG1001`](./Diagnostics#General) diagnostic.

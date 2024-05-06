@@ -25,7 +25,7 @@ When not using multi-targeting you can avoid adding the `LogAttribute` explicitl
 
 You can set the default log level using either the `LoggerAttribute.DefaultLevel` on the interface, or the `LoggerGenerationAttribute.DefaultLevel` on the assembly.
 
-If no level is specified on the method, and an `Exception` is defined the level is changed to an `Error` automatically. This also raises the [`TSG2002`](./Diagnostics) diagnostic, that can safely be ignored if you are comfortable with this inferred behaviour.
+If no level is specified on the method, and an `Exception` is defined the level is changed to an `Error` automatically. This also raises the [`TSG2002`](./Diagnostics#Logging) diagnostic, that can safely be ignored if you are comfortable with this inferred behaviour.
 
 ## Types
 

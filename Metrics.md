@@ -118,7 +118,7 @@ Used to create a `Counter<T>` meter, where `T` is an `int`.
 
 This is the equivalent of using the `CounterAttribute` and setting `AutoIncrement` to `true`.
 
-When specifying an `[InstrumentMeasurementAttribute]` on a parameter, the `TSG4002` diagnostic is raised.
+When specifying an `[InstrumentMeasurementAttribute]` on a parameter, the [`TSG4002`](./Diagnostics#Metrics) diagnostic is raised.
 
 ### CounterAttribute
 
@@ -131,7 +131,7 @@ Used to create a `Counter<T>` meter.
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
 
-When `AutoIncrement` is `true` and an `[InstrumentMeasurementAttribute]` is used on a parameter, the `TSG4002` diagnostic is raised.
+When `AutoIncrement` is `true` and an `[InstrumentMeasurementAttribute]` is used on a parameter, the [`TSG4002`](./Diagnostics#Metrics) diagnostic is raised.
 
 ### HistogramAttribute
 
