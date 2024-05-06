@@ -16,6 +16,7 @@ For more information see:
 * [Metrics](./Metrics) generation target
 * [Multi-Targeting](./Multi-Targeting) information
 * [Generation](./Generation) options
+* [Diagnostics](./Diagnostic)
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
 
@@ -152,13 +153,13 @@ In this example, all method-based targets are explicitly set as inferring their 
 interface IServiceTelemetry
 {
     [Activity]
-    Activity? StartAnActivity(string tagStringParam, [Baggage]int entityId);
+    void StartAnActivity(string tagStringParam, [Baggage]int entityId);
 
     [Event]
-    void AnInterestingEvent(Activity? activity, float aTagValue);
+    void AnInterestingEvent(float aTagValue);
 
     [Context]
-    void InterestingInfo(Activity? activity, float anotherTagValue, int intTagValue);
+    void InterestingInfo(float anotherTagValue, int intTagValue);
 
     [Log]
     void ProcessingEntity(int entityId, string property1);
