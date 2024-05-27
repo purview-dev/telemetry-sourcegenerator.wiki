@@ -30,7 +30,7 @@ There are several supported instrument types: counter, histogram, up-down counte
 
 The measurement type used by the meter must be one of the following: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`.
 
-This is determined by decorating the desired parameter with the `InstrumentMeasurementAttribute`.
+This is determined by decorating the desired parameter with the `InstrumentMeasurementAttribute`. When generating an auto-increment counter, the instrument measurement value is automatically created. Therefor an error diagnostic will be raised if one is included.
 
 #### Inferring The Measuring Value
 
@@ -42,7 +42,7 @@ Additionally, `ObservableCounterAttribute`, `ObservableGaugeAttribute` and `Obse
 
 #### AutoCounter, Counter, Histogram and Up/Down Counter
 
-All of these counters types require a measurement parameter, with the exception of the counter when `AutoCounterAttribute` is present, or `CounterAttribute.AutoIncrement` is set to true.
+All of these counter types require a measurement parameter, except for the counter when `AutoCounterAttribute` is present, or `CounterAttribute.AutoIncrement` is set to true.
 
 If a measurement parameter is not defined, the first parameter with a matching type is used.
 
