@@ -8,6 +8,7 @@ Use the latest version available on [NuGet](https://www.nuget.org/packages/Purvi
 * .NET Framework 4.8
 * .NET 7
 * .NET 8
+* .NET 9
 
 For more information see:
 
@@ -48,19 +49,19 @@ The `[Tag]` and `[Baggage]` attributes on the parameters will add the values to 
 interface IActivityTelemetry
 {
     [Activity]
-    void GettingItemFromCache([Baggage]string key, [Tag]string itemType);
+    Activity? GettingItemFromCache([Baggage]string key, [Tag]string itemType);
 
     [Event("cachemiss")]
-    void Miss();
+    void Miss(Activity? activity);
 
     [Event("cachehit")]
-    void Hit();
+    void Hit(Activity? activity);
 
     [Event]
-    void Error(Exception ex);
+    void Error(Activity? activity, Exception ex);
 
     [Event]
-    void Finished([Tag]TimeSpan duration);
+    void Finished(Activity? activity, [Tag]TimeSpan duration);
 }
 ```
 
