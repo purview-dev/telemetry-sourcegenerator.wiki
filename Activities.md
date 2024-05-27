@@ -133,7 +133,7 @@ Used to define the creation of the [ActivitySource](https://learn.microsoft.com/
 
 ### ActivitySourceGenerationAttribute
 
-Used to define the creation of the [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource) on an assembly.
+Used to define the creation of the [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource) on an assembly and other defails.
 
 | Name | Type | Description |
 | -- | -- | -- |
@@ -142,6 +142,7 @@ Used to define the creation of the [ActivitySource](https://learn.microsoft.com/
 | BaggageAndTagPrefix | `string` | Determines the prefix to use for the tag or baggage name. The default is `null`. Useful for grouping. |
 | BaggageAndTagSeparator | `string` | Determines the separator use when generating prefixes. The default is `.`. |
 | LowercaseBaggageAndTagKeys | `bool` | Determines if the name of the tag or baggage is lower-cased. The default is `true`. |
+| GenerateDiagnosticsForMissingActivity | `bool` | Determines if diagnostics are raised when `Activity` return parameters or return values are missing. The default is `true`. |
 
 ### BaggageAttribute
 
