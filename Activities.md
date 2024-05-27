@@ -17,6 +17,8 @@ When defining methods there are three types of supported:
 2. Event methods that generates an [ActivityEvent](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activityevent) that will be attached to an Activity.
 3. Context methods that add either tags or baggage to the current Activity.
 
+If it recommended to always specify the `Activity`, otherwise `Activity.Current` is used, which may not be the activity you expected. This means when generating an Activity, always return `Activity` or `Activity?`. When using an Activity through the Event and Context methods, always pass in an `Activity` instance, as returned by an activity method.
+
 #### Activity
 
 Decorate the method with the `ActivityAttribute` to explicitly define an Activity method.
