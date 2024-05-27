@@ -31,6 +31,9 @@
 | `TSG3010` | `Error` | Escaped parameters must be a boolean. |
 | `TSG3011` | `Error` | Escaped parameters are only valid on Events, not Activity or Context methods. |
 | `TSG3012` | `Info` | There is no Activity method defined, only Event and/ or Context. This means the Activity.Current is assumed which much be created manually. |
+| `TSG3013` | `Warning` | The activity method does not return an `Activity`. |
+| `TGS3014` | `Warning` | The Event and/ or Context method should have an `Activity` or `Activity?` parameter. |
+| `TGS3015` | `Info` | For readability, include the `Activity` parameter as the first one. |
 
 ## Metrics
 
