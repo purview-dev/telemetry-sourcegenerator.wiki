@@ -109,14 +109,17 @@ Non-auto increment meters must specify a measurement with one of the valid types
 
 As with activities, you can add a `[Tag]` to the parameters and they'll be included at recording time for the instrument.
 
-> **Note**: tags are not supported on .NET 7 for meters, and will be ignored.
+> **Note**: tags are not supported on .NET 7 for meters and will be ignored.
 
 ```csharp
 [Meter]
 interface IMeterTelemetry
 {
-    [Counter(AutoIncrement = true)]
+    [AutoCounter]
     void AutoIncrementMeter([Tag]string someValue);
+
+    [Counter(AutoIncrement = true)]
+    void AutoIncrementCounterMeter([Tag]string someValue);
 
     [Counter]
     void CounterMeter([InstrumentMeasurement]int measurement, [Tag]float someValue);
@@ -154,13 +157,13 @@ In this example, all method-based targets are explicitly set as inferring their 
 interface IServiceTelemetry
 {
     [Activity]
-    void StartAnActivity(string tagStringParam, [Baggage]int entityId);
+    Activity? StartAnActivity(string tagStringParam, [Baggage]int entityId);
 
     [Event]
-    void AnInterestingEvent(float aTagValue);
+    void AnInterestingEvent(Activity? activity, float aTagValue);
 
     [Context]
-    void InterestingInfo(float anotherTagValue, int intTagValue);
+    void InterestingInfo(Activity? activity, float anotherTagValue, int intTagValue);
 
     [Log]
     void ProcessingEntity(int entityId, string property1);
