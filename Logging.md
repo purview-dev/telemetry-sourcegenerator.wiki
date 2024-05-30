@@ -17,7 +17,19 @@ To generate a log entry, the method should be decorated with the `LogAttribute` 
 
 The parameters, if any, are used by the `LogAttribute.MessageTemplate` and form part of the structured log generation.
 
-There are a number of options such as the level, name, event Id and message template that can be adjusted via the `LogAttribute`.
+There are several options such as the level, name, event Id and message template that can be adjusted via the `LogAttribute`.
+
+#### Semantic Level-Based LogAttribute Types
+
+If you prefer, you can use semantic type attributes to specify the level instead of the `LogAttribute.Level` property.
+* `TraceAttribute`
+* `DebugAttribute`
+* `InfoAttribute`
+* `WarningAttribute`
+* `ErrorAttribute`
+* `CriticalAttribute`
+ 
+These support all the same properties as `LogAttribute` except for the `Level` property.
 
 ## Inferring
 
