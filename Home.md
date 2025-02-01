@@ -6,7 +6,6 @@ Use the latest version available on [NuGet](https://www.nuget.org/packages/Purvi
 
 * .NET Framework 4.7.2
 * .NET Framework 4.8
-* .NET 7
 * .NET 8
 * .NET 9
 
