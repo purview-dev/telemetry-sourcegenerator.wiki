@@ -108,8 +108,6 @@ Non-auto increment meters must specify a measurement with one of the valid types
 
 As with activities, you can add a `[Tag]` to the parameters and they'll be included at recording time for the instrument.
 
-> **Note**: tags are not supported on .NET 7 for meters and will be ignored.
-
 ```csharp
 [Meter]
 interface IMeterTelemetry
