@@ -16,6 +16,7 @@ For more information see:
 - [Metrics](./Metrics) generation target
 - [Multi-Targeting](./Multi-Targeting) information
 - [Generation](./Generation) options
+- [Generated Output](./Generated-Output.md) examples
 - [Diagnostics](./Diagnostic)
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
