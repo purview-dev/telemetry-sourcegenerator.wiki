@@ -4,19 +4,19 @@ Generates [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.d
 
 Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), and supports the following frameworks:
 
-* .NET Framework 4.7.2
-* .NET Framework 4.8
-* .NET 8
-* .NET 9
+- .NET Framework 4.7.2
+- .NET Framework 4.8
+- .NET 8
+- .NET 9
 
 For more information see:
 
-* [Activities](./Activities) generation target
-* [Logging](./Logging) generation target
-* [Metrics](./Metrics) generation target
-* [Multi-Targeting](./Multi-Targeting) information
-* [Generation](./Generation) options
-* [Diagnostics](./Diagnostic)
+- [Activities](./Activities) generation target
+- [Logging](./Logging) generation target
+- [Metrics](./Metrics) generation target
+- [Multi-Targeting](./Multi-Targeting) information
+- [Generation](./Generation) options
+- [Diagnostics](./Diagnostic)
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
 
@@ -28,8 +28,7 @@ The documentation for each generation target ([activity](./Activities), [logging
 
 By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection`. More details can be found in [Generation](./Generation).
 
-> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting).
-> In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
+> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting). In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 
 An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder.
 
@@ -92,7 +91,7 @@ interface ILoggingTelemetry
 }
 ```
 
-More information can be found [here](./Logging).
+More information can be found [here](./Logging), including how to ignore logging when the `Microsoft.Extensions.Logging` types are unavailable/ not referenced.
 
 ### Metrics
 
@@ -102,9 +101,9 @@ Non-auto increment meters must specify a measurement with one of the valid types
 
 > Observable types must always have a `System.Func<>` with one of the following supported types:
 >
-> * Any one of the following supported measurement types: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`
-> * `Measurement<T>` where `T` is one of valid measurement types above.
-> * `IEnumerable<Measurement<T>>` where `T` is one of valid measurement types above.
+> - Any one of the following supported measurement types: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`
+> - `Measurement<T>` where `T` is one of valid measurement types above.
+> - `IEnumerable<Measurement<T>>` where `T` is one of valid measurement types above.
 
 As with activities, you can add a `[Tag]` to the parameters and they'll be included at recording time for the instrument.
 

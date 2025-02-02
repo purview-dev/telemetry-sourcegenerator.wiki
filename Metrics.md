@@ -16,12 +16,12 @@ The signature is: `partial void PopulateMeterTags(System.Collections.Generic.Dic
 
 There are several supported instrument types: counter, histogram, up-down counter, observable counter, observable gauge and observable up-down counters. Each are determined by the corresponding attribute:
 
-* `AutoCounterAttribute` and `CounterAttribute` generates the [Counter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.counter-1) instrument.
-* `HistogramAttribute` generates the [Histogram&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.histogram-1) instrument.
-* `UpDownCounterAttribute` generates the [UpDownCounter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.updowncounter-1) instrument.
-* `ObservableCounterAttribute` generates the [ObservableCounter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.observablecounter-1) instrument.
-* `ObservableGaugeAttribute` generates the [ObservableGauge&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.observablegauge-1) instrument.
-* `ObservableUpDownCounterAttribute` generates the [ObservableUpDownCounter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.observableupdowncounter-1) instrument.
+- `AutoCounterAttribute` and `CounterAttribute` generates the [Counter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.counter-1) instrument.
+- `HistogramAttribute` generates the [Histogram&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.histogram-1) instrument.
+- `UpDownCounterAttribute` generates the [UpDownCounter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.updowncounter-1) instrument.
+- `ObservableCounterAttribute` generates the [ObservableCounter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.observablecounter-1) instrument.
+- `ObservableGaugeAttribute` generates the [ObservableGauge&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.observablegauge-1) instrument.
+- `ObservableUpDownCounterAttribute` generates the [ObservableUpDownCounter&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.observableupdowncounter-1) instrument.
 
 The measurement type used by the meter must be one of the following: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`.
 
@@ -75,7 +75,7 @@ Other parameters on the method can be used as tags. This is implicit for non-mea
 Defines and controls the generation of meters and instruments on an interface, overriding any assembly level defaults.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | `Name` | `string?` | Optionally defines the name of the meter, used to group instruments. If no name is specified, defaults to the name of the interface within the starting `I`. Defaults to `null`. |
 | `InstrumentPrefix` | `string?` | Determines the prefix to use when generating the name of the instrument. Defaults to `null`. |
 | `IncludeAssemblyInstrumentPrefix` | `bool` | Determines if the `MeterGenerationAttribute.InstrumentPrefix` prefix is included as part of the instrument name generation. Defaults to `true`. |
@@ -87,7 +87,7 @@ Defines and controls the generation of meters and instruments on an interface, o
 Controls defaults of meter and instrument generation at the assembly level.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | `InstrumentPrefix` | `string?` | Determines the prefix to use when generating the name of the instrument. Defaults to `null`. |
 | `InstrumentSeparator` | `string?` | Determines the separator to use when generating prefixes. Defaults to `.`. |
 | `LowercaseInstrumentName` | `bool` | Determines if the name of the instrument, including any prefix information, is lower-cased. Defaults to `true`. |
@@ -106,7 +106,7 @@ The following attributes are used on methods to define the type of instruments t
 Used to create a `Counter<T>` meter, where `T` is an `int`.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
@@ -120,7 +120,7 @@ When specifying an `[InstrumentMeasurementAttribute]` on a parameter, the [`TSG4
 Used to create a `Counter<T>` meter.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | AutoIncrement | `bool` | Determines if the meter should generate an auto-incrementing counter, rather than accepting a measurement value from one of the parameters Also available on construction. Defaults to `false`. |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
@@ -133,7 +133,7 @@ When `AutoIncrement` is `true` and an `[InstrumentMeasurementAttribute]` is used
 Used to create a `Histogram<T>` meter.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
@@ -143,7 +143,7 @@ Used to create a `Histogram<T>` meter.
 Used to create a `UpDownCounter<T>` meter.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
@@ -153,7 +153,7 @@ Used to create a `UpDownCounter<T>` meter.
 Used to create a `ObservableUpDownCounter<T>` meter.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
@@ -164,7 +164,7 @@ Used to create a `ObservableUpDownCounter<T>` meter.
 Used to create a `ObservableGauge<T>` meter.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
@@ -175,8 +175,8 @@ Used to create a `ObservableGauge<T>` meter.
 Used to create a `ObservableUpDownCounter<T>` meter.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | Name | `string?` | Determines the name of the meter. If this is not provided, the name of the method is used. Also available on construction. Defaults to `null`. |
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
-| Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`   . |
+| Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null` . |
 | ThrowOnAlreadyInitialized | `bool` | Determines if the method throws an exception or not if it is called more than once. Also available on construction. Defaults to `false`. |

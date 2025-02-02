@@ -11,7 +11,7 @@ By applying the `TelemetryGenerationAttribute` from the `Purview.Telemetry` name
 This attribute is permitted on both the assembly and interface. Although take care when using the `ClassName` and `DependencyInjectionClassName` at the assembly level, as they will clash.
 
 | Name | Type | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | GenerateDependencyExtension | `bool` | Controls if the dependency injection class and extension method is generated. This defaults to `true`. |
 | ClassName | `string?` | Explicitly set the name of the class to be generated, rather than using the interface name. This defaults to `null`, meaning the interface name is used. |
 | DependencyInjectionClassName | `string?` | Similar to `ClassName`, but explicitly sets the name of the DI class name. |
@@ -20,7 +20,7 @@ This attribute is permitted on both the assembly and interface. Although take ca
 
 By default each interface source will have a generated dependency injection extension method, extending the [IServiceCollection](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection).
 
-The generated method takes on the `Add{InterfaceName}` format, note that the interface name has any starting `I` removed. For example, given the `ICacheServiceTelemetry` interface, this would generate an extension method called `AddCacheServiceTelemetry`  within the `Microsoft.Extensions.DependencyInjection` namespace.
+The generated method takes on the `Add{InterfaceName}` format, note that the interface name has any starting `I` removed. For example, given the `ICacheServiceTelemetry` interface, this would generate an extension method called `AddCacheServiceTelemetry` within the `Microsoft.Extensions.DependencyInjection` namespace.
 
 When called, the source interface is added to the services collection as a singleton.
 

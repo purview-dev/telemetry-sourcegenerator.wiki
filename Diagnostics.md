@@ -1,7 +1,7 @@
 ## General
 
 | ID | Level | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | `TSG1000` | `Error` | Fatal execution error occurred. |
 | `TSG1001` | `Error` | Inferring generation targets is not supported when using multi-target generation. |
 | `TSG1002` | `Error` | Multiple generation types are not supported. |
@@ -9,15 +9,16 @@
 ## Logging
 
 | ID | Level | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | `TSG2000` | `Error` | Too many exception parameters. |
-| `TSG2001` | `Error` | More than 6 parameters. |
+| `TSG2001` | `Error` | More than 6 parameters, which is unsupported bug the logging generation framework. |
 | `TSG2002` | `Info` | Inferring error log level. |
+| `TSG2003` | `Error` | `Microsoft.Extensions.Logging.ILogger` wasn't found/ referenced, but a generation was attempted. |
 
 ## Activities
 
 | ID | Level | Description |
-| -- | -- | -- |
+| --- | --- | --- |
 | `TSG3000` | `Warning` | Baggage parameter types only accept strings. |
 | `TSG3001` | `Warning` | No activity source specified. |
 | `TSG3002` | `Error` | Invalid return type. |
@@ -37,12 +38,12 @@
 
 ## Metrics
 
-| ID | Level | Description |
-| -- | -- | -- |
-| `TSG4000` | `Error` | No instrument defined. |
-| `TSG4001` | `Error` | Must return void or bool. |
+| ID        | Level   | Description                                     |
+| --------- | ------- | ----------------------------------------------- |
+| `TSG4000` | `Error` | No instrument defined.                          |
+| `TSG4001` | `Error` | Must return void or bool.                       |
 | `TSG4002` | `Error` | Auto increment counter and measurement defined. |
-| `TSG4003` | `Error` | Multiple measurement values defined. |
-| `TSG4004` | `Error` | No measurement value defined. |
-| `TSG4005` | `Error` | Observable instrument requires `Func<T>`. |
-| `TSG4006` | `Error` | Invalid measurement type. |
+| `TSG4003` | `Error` | Multiple measurement values defined.            |
+| `TSG4004` | `Error` | No measurement value defined.                   |
+| `TSG4005` | `Error` | Observable instrument requires `Func<T>`.       |
+| `TSG4006` | `Error` | Invalid measurement type.                       |
