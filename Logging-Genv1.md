@@ -1,5 +1,17 @@
 ## Logging Gen v1 - Basics
 
+---
+
+This is the previous style of log generation, where certain limitations such as a maximum of 6 parameters, single exception parameters, and no support for expanding either properties or enumerations exist.
+
+To use the newer [Logging Generation v2](./Logging-Genv2.md), simply reference (directly or indirectly) the [Microsoft.Extensions.Telemetry](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry) package.
+
+```xml
+<PackageReference Include="Microsoft.Extensions.Telemetry" Version="9.2.0" />
+```
+
+---
+
 The types are hosted within the `Purview.Telemetry.Logging` namespace.
 
 To signal an interface for logging target generation, decorate the interface with the `LoggerAttribute`. The signal for a method is the `LogAttribute`, where you can control various aspects of it's generation.
