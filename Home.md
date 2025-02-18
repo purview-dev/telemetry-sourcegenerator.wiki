@@ -1,27 +1,36 @@
-# Purview Telemetry Source Generator
+## Purview Telemetry Source Generator
 
-Generates [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [High-performance logging](https://learn.microsoft.com/en-us/dotnet/core/extensions/high-performance-logging) and [Metrics](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based on methods on an interface, this enables fast iteration cycles and substitutes for testing.
+Generates [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [ILogger](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.ilogger) and [Metrics](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based on methods on an interface, this enables faster iteration cycles and the ability to easily substitute in unit tests.
 
-Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), and supports the following frameworks:
+Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), which supports the following frameworks:
 
-- .NET Framework 4.7.2
-- .NET Framework 4.8
-- .NET 8
-- .NET 9
+- .NET Framework 4.7.2, or higher
+- .NET 8 or higher
 
 For more information see:
 
 - [Activities](./Activities) generation target
 - [Logging](./Logging) generation target
-  - [Generation v2](./Logging-Genv1.md)
-  - [Generation v1](./Logging-Genv1.md)
+  - Newer [Generation v2](./Logging-Generation-v2.md)
+  - Previous [Generation v1](./Logging-Generation-v1.md)
 - [Metrics](./Metrics) generation target
 - [Multi-Targeting](./Multi-Targeting) information
 - [Generation](./Generation) options
 - [Generated Output](./Generated-Output) examples
 - [Diagnostics](./Diagnostic)
 
+You can also see a list of the breaking changes between major versions [here](./Breaking-Changes.md).
+
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
+
+Reference in your `Directory.Build.props` or `.csproj` file:
+
+```xml
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0-prerelease.6">
+  <PrivateAssets>all</PrivateAssets>
+  <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+</PackageReference>
+```
 
 ## Basic Examples
 
@@ -39,11 +48,11 @@ An example project is available in the [samples](https://github.com/purview-dev/
 
 Basic example of an activity-based telemetry interface.
 
-There is one Activity (`GettingItemFromCache`) and the rest are events, calling these will add an `ActivityEvent` to the `Activity.Current` activity. Alternatively, you can pass in an `Activity` as a parameter to the event, which will be used in it's place.
+There is one Activity (`GettingItemFromCache`) and four events. Calling these will add an `ActivityEvent` to the `activity` parameter. Alternatively, if not `Activity` is passed in, the `Activity.Current` will be used in it's place.
 
-You can also return an `Activity?` from the `GettingItemFromCache` method and then pass that into the events.
+There is also a 'context' method, that will add its properties as either tags or baggage to the current `Activity`.
 
-The `[Tag]` and `[Baggage]` attributes on the parameters will add the values to the activity or event.
+The `[Tag]` and `[Baggage]` attributes on the parameters will add the values to the `Activity` or `ActivityEvent`.
 
 ```csharp
 [ActivitySource("some-activity")]
@@ -63,6 +72,9 @@ interface IActivityTelemetry
 
     [Event]
     void Finished(Activity? activity, [Tag]TimeSpan duration);
+
+    [Context]
+    void AdditionalInfo(Activity? activity, string state);
 }
 ```
 
@@ -70,7 +82,7 @@ More information can be found [here](./Activities).
 
 ### Logging
 
-Basic example of a high-performance structured logging-based interface.
+Basic example of a structured logging-based interface.
 
 Note the `ProcessingWorkItem` method returns an `IDisposable?`, this is a scoped log entry.
 
@@ -80,21 +92,21 @@ All of the parameters are passed into the logger methods as properties.
 [Logger]
 interface ILoggingTelemetry
 {
-    [Log(LogLevel.Information)]
+    [Log]
     IDisposable? ProcessingWorkItem(Guid id);
 
     [Log(LogLevel.Trace)]
     void ProcessingItemType(ItemTypes itemType);
 
-    [Log(LogLevel.Error)]
+    [Error]
     void FailedToProcessWorkItem(Exception ex);
 
-    [Log(LogLevel.Information)]
+    [Info]
     void ProcessingComplete(bool success, TimeSpan duration);
 }
 ```
 
-More information can be found [here](./Logging), including how to ignore logging when the `Microsoft.Extensions.Logging` types are unavailable/ not referenced.
+More information can be found [here](./Logging), including the different types of code generation, and how to disabling logging generation when the `Microsoft.Extensions.Logging` types are unavailable.
 
 ### Metrics
 
@@ -164,7 +176,7 @@ interface IServiceTelemetry
     [Context]
     void InterestingInfo(Activity? activity, float anotherTagValue, int intTagValue);
 
-    [Log]
+    [Trace]
     void ProcessingEntity(int entityId, string property1);
 
     [Counter(AutoIncrement = true)]
