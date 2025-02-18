@@ -11,19 +11,20 @@ For more information see:
 
 - [Activities](./Activities) generation target
 - [Logging](./Logging) generation target
-  - Newer [Generation v2](./Logging-Generation-v2.md)
-  - Previous [Generation v1](./Logging-Generation-v1.md)
+  - Newer [Generation v2](./Logging-Generation-v2)
+  - Previous [Generation v1](./Logging-Generation-v1)
 - [Metrics](./Metrics) generation target
 - [Multi-Targeting](./Multi-Targeting) information
 - [Generation](./Generation) options
 - [Generated Output](./Generated-Output) examples
 - [Diagnostics](./Diagnostic)
+- [Sample Application](./Sample-Application)
 
-You can also see a list of the breaking changes between major versions [here](./Breaking-Changes.md).
+You can also see a list of the breaking changes between major versions [here](./Breaking-Changes).
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
 
-Reference in your `Directory.Build.props` or `.csproj` file:
+Reference in your `.csproj` or `Directory.Build.props` file:
 
 ```xml
 <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0-prerelease.7">
@@ -42,7 +43,7 @@ By default each interface used as a source for generation includes an extension 
 
 > You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting). In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 
-An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder.
+An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder. Information can be found [here](./Sample-Application).
 
 ### Activities
 

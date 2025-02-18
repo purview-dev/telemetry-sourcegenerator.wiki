@@ -6,7 +6,7 @@
 
 This is the previous style of log generation, where certain limitations such as a maximum of 6 parameters, single exception parameters, and no support for expanding either properties or enumerations exist.
 
-To use the newer [Logging Generation v2](./Logging-Genv2.md), reference (directly or indirectly) the [Microsoft.Extensions.Telemetry.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry) package.
+To use the newer [Logging Generation v2](./Logging-Generation-v2), reference (directly or indirectly) the [Microsoft.Extensions.Telemetry.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry) package.
 
 Also note that `ExpandEnumerableAttribute` has no affect if used in this type of generation.
 

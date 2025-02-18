@@ -12,7 +12,7 @@ These include the ability to generate a `MessageTemplate` dynamically, and enume
 
 You can opt-out of this new type of generation by explicitly setting by setting `LoggingAttribute.DisableMSLoggingTelemetryGeneration` to `false` on your interface definition, or by setting `LoggerGenerationAttribute.DisableMSLoggingTelemetryGeneration` to `false` at the assembly level.
 
-More details can be found in the [Generation v2](./Logging-Generation-v2.md) page.
+More details can be found in the [Generation v2](./Logging-Generation-v2) page.
 
 ### Generation v1
 
@@ -20,7 +20,7 @@ This is the default generation method when [`Microsoft.Extensions.Telemetry.Abst
 
 This type of generation utilises the older-style [High-performance logging](https://learn.microsoft.com/en-us/dotnet/core/extensions/high-performance-logging).
 
-More details can be found in the [Generation v1](./Logging-Generation-v1.md) page.
+More details can be found in the [Generation v1](./Logging-Generation-v1) page.
 
 ### Disabling Generation
 

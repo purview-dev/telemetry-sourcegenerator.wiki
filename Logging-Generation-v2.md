@@ -86,7 +86,7 @@ When generating a log entry name, provides options to customise the prefix.
 
 When used on an array or `IEnumerable` parameter, enables the logged output of individual elements. The default maximum number of elements to output is controlled by the `MaximumValueCount` property, which defaults to 5.
 
-Anything greater than this value generates the [`TSG2008`](./Diagnostics.md) diagnostic warning.
+Anything greater than this value generates the [`TSG2008`](./Diagnostics) diagnostic warning.
 
 > This warning diagnostic can be ignored, but ensure you test your application performance thoroughly.
 
