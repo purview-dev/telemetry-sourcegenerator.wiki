@@ -13,6 +13,8 @@ For more information see:
 
 - [Activities](./Activities) generation target
 - [Logging](./Logging) generation target
+  - [Generation v2](./Logging-Genv1.md)
+  - [Generation v1](./Logging-Genv1.md)
 - [Metrics](./Metrics) generation target
 - [Multi-Targeting](./Multi-Targeting) information
 - [Generation](./Generation) options
@@ -27,7 +29,7 @@ The following examples all contain explicit definitions, meaning each example ex
 
 The documentation for each generation target ([activity](./Activities), [logging](./Logging) and [metrics](./Metrics)) contains information on what can be inferred.
 
-By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection`. More details can be found in [Generation](./Generation).
+By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection` instance. More details can be found in [Generation](./Generation).
 
 > You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting). In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 

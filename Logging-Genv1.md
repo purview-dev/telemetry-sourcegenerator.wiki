@@ -2,13 +2,17 @@
 
 ---
 
+**NOTE:**
+
 This is the previous style of log generation, where certain limitations such as a maximum of 6 parameters, single exception parameters, and no support for expanding either properties or enumerations exist.
 
-To use the newer [Logging Generation v2](./Logging-Genv2.md), simply reference (directly or indirectly) the [Microsoft.Extensions.Telemetry](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry) package.
+To use the newer [Logging Generation v2](./Logging-Genv2.md), reference (directly or indirectly) the [Microsoft.Extensions.Telemetry](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry) package.
 
 ```xml
-<PackageReference Include="Microsoft.Extensions.Telemetry" Version="9.2.0" />
+<PackageReference Include="Microsoft.Extensions.Telemetry" Version="9.0.0" />
 ```
+
+Also note that `ExpandEnumerableAttribute` has not affect in if used in this type of generation.
 
 ---
 
