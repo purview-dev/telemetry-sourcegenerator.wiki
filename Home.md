@@ -26,7 +26,7 @@ All marker attributes are generated as conditional, meaning they will not be pre
 Reference in your `Directory.Build.props` or `.csproj` file:
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0-prerelease.6">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0-prerelease.7">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
 </PackageReference>
