@@ -218,7 +218,7 @@ namespace SampleApp.Host.Services
                 state,
                 null,
                 [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-            static string (s, _) =>
+                static string (s, _) =>
                 {
                     var v0 = s.TagArray[1].Value ?? "(null)";
                     var v1 = s.TagArray[2].Value ?? "(null)";
@@ -257,7 +257,7 @@ namespace SampleApp.Host.Services
                 state,
                 null,
                 [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-            static string (s, _) =>
+                static string (s, _) =>
                 {
                     var v0 = s.TagArray[1].Value ?? "(null)";
                     var v1 = s.TagArray[2].Value ?? "(null)";
