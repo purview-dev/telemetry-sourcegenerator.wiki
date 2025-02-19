@@ -57,11 +57,11 @@ interface IEntityStoreTelemetry
     [Error(""An explicit error message.The entity Id is {EntityId}, and the error is {Exception}."")]
     void ExplicitErrorMessage(int entityId, Exception exception);
 
-/// <summary>
-/// Adds 1 to a Counter<T> with the entityId as a Tag.
-/// </summary>
-[AutoCounter]
-void RetrievingEntity(int entityId);
+    /// <summary>
+    /// Adds 1 to a Counter<T> with the entityId as a Tag.
+    /// </summary>
+    [AutoCounter]
+    void RetrievingEntity(int entityId);
 }
 ```
 
