@@ -23,7 +23,7 @@ For more information see:
 - [Multi-Targeting](./Multi-Targeting) information
 - [Generation](./Generation) options
 - [Generated Output](./Generated-Output) examples
-- [Diagnostics](./Diagnostic)
+- [Diagnostics](./Diagnostics)
 - [Sample Application](./Sample-Application)
 
 You can also see a list of the breaking changes between major versions [here](./Breaking-Changes).
