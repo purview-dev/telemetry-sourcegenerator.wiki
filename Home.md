@@ -1,6 +1,12 @@
 ## Purview Telemetry Source Generator
 
-Generates [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [ILogger](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.ilogger) and [Metrics](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based on methods on an interface, this enables faster iteration cycles and the ability to easily substitute in unit tests.
+Generates [`ActivitySource`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [`ILogger`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.ilogger), and [`Metrics`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based on interface methods.
+
+This approach allows for:
+
+- Faster iteration cycles - simply create the method on the interface
+- Easy substitution for testing testing - for an example, check the [sample project](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/SampleApp)
+- Built-in dependency injection helper generation
 
 Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), which supports the following frameworks:
 
@@ -27,7 +33,7 @@ All marker attributes are generated as conditional, meaning they will not be pre
 Reference in your `.csproj` or `Directory.Build.props` file:
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0-prerelease.7">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
 </PackageReference>
@@ -41,7 +47,7 @@ The documentation for each generation target ([activity](./Activities), [logging
 
 By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection` instance. More details can be found in [Generation](./Generation).
 
-> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting). In .NET, Activities, Events and Metrics refer to additional properties captured at creation, recording or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to mean these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
+> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting). In .NET, Activities, Events, and Metrics refer to additional properties captured at creation, recording, or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to describe these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 
 An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder. Information can be found [here](./Sample-Application).
 
@@ -49,7 +55,7 @@ An example project is available in the [samples](https://github.com/purview-dev/
 
 Basic example of an activity-based telemetry interface.
 
-There is one Activity (`GettingItemFromCache`) and four events. Calling these will add an `ActivityEvent` to the `activity` parameter. Alternatively, if not `Activity` is passed in, the `Activity.Current` will be used in it's place.
+There is one Activity (`GettingItemFromCache`) and four events. Calling these will add an `ActivityEvent` to the `activity` parameter. Alternatively, if no `Activity` is passed in, the `Activity.Current` will be used in it's place.
 
 There is also a 'context' method, that will add its properties as either tags or baggage to the current `Activity`.
 
@@ -107,7 +113,7 @@ interface ILoggingTelemetry
 }
 ```
 
-More information can be found [here](./Logging), including the different types of code generation, and how to disabling logging generation when the `Microsoft.Extensions.Logging` types are unavailable.
+More information can be found [here](./Logging), including the different types of code generation, and how to disable logging generation when the `Microsoft.Extensions.Logging` types are unavailable.
 
 ### Metrics
 

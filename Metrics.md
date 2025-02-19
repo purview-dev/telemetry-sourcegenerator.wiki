@@ -25,7 +25,7 @@ There are several supported instrument types: counter, histogram, up-down counte
 
 The measurement type used by the meter must be one of the following: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`.
 
-This is determined by decorating the desired parameter with the `InstrumentMeasurementAttribute`. When generating an auto-increment counter, the instrument measurement value is automatically created. Therefor an error diagnostic will be raised if one is included.
+This is determined by decorating the desired parameter with the `InstrumentMeasurementAttribute`. When generating an auto-increment counter, the instrument measurement value is automatically created. Therefore an error diagnostic will be raised if one is included.
 
 #### Inferring The Measuring Value
 

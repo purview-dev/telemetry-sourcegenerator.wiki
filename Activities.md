@@ -133,7 +133,7 @@ Used to define the creation of the [ActivitySource](https://learn.microsoft.com/
 
 ### ActivitySourceGenerationAttribute
 
-Used to define the creation of the [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource) on an assembly and other defails.
+Used to define the creation of the [ActivitySource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource) on an assembly and other details.
 
 | Name | Type | Description |
 | --- | --- | --- |
