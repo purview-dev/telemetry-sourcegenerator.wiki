@@ -2,7 +2,7 @@
 
 Each generated target (Activity, Logging, Metrics) will produce a partial class implementing its part of the output, plus an additional class for the Dependency Injection integration.
 
-If we take the example from the [`README.md`](https://github.com/purview-dev/purview-telemetry-sourcegenerator/blob/main/README.md):
+If we take the example from the[`README.md`](https://github.com/purview-dev/purview-telemetry-sourcegenerator/blob/main/README.md):
 
 ```csharp
 using Purview.Telemetry.Activities;
@@ -19,7 +19,7 @@ interface IEntityStoreTelemetry
     /// Creates and starts an Activity and adds the parameters as Tags and Baggage.
     /// </summary>
     [Activity]
-    Activity? GettingEntityFromStore(int entityId, [Baggage]string serviceUrl);
+    Activity? GettingEntityFromStore(int entityId, [Baggage] string serviceUrl);
 
     /// <summary>
     /// Adds an ActivityEvent to the Activity with the parameters as Tags.
@@ -54,14 +54,14 @@ interface IEntityStoreTelemetry
     /// <summary>
     /// Generates a structured log message using an ILogger, specifically defined as Error.
     /// </summary>
-    [Error(""An explicit error message. The entity Id is {EntityId}, and the error is {Exception}."")]
+    [Error(""An explicit error message.The entity Id is {EntityId}, and the error is {Exception}."")]
     void ExplicitErrorMessage(int entityId, Exception exception);
 
-    /// <summary>
-    /// Adds 1 to a Counter<T> with the entityId as a Tag.
-    /// </summary>
-    [AutoCounter]
-    void RetrievingEntity(int entityId);
+/// <summary>
+/// Adds 1 to a Counter<T> with the entityId as a Tag.
+/// </summary>
+[AutoCounter]
+void RetrievingEntity(int entityId);
 }
 ```
 
@@ -84,90 +84,90 @@ interface IEntityStoreTelemetry
 
 namespace SampleApp.Host.Services
 {
-	sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
-	{
-		readonly static global::System.Diagnostics.ActivitySource _activitySource = new("sample-weather-app");
+    sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
+    {
+        readonly static global::System.Diagnostics.ActivitySource _activitySource = new("sample-weather-app");
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		static void RecordExceptionInternal(global::System.Diagnostics.Activity? activity, global::System.Exception? exception, bool escape)
-		{
-			if (activity == null || exception == null)
-			{
-				return;
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        static void RecordExceptionInternal(global::System.Diagnostics.Activity? activity, global::System.Exception? exception, bool escape)
+        {
+            if (activity == null || exception == null)
+            {
+                return;
+            }
 
-			global::System.Diagnostics.ActivityTagsCollection tagsCollection = new();			tagsCollection.Add("exception.escaped", escape);
-			tagsCollection.Add("exception.message", exception.Message);
-			tagsCollection.Add("exception.type", exception.GetType().FullName);
-			tagsCollection.Add("exception.stacktrace", exception.StackTrace);
+            global::System.Diagnostics.ActivityTagsCollection tagsCollection = new(); tagsCollection.Add("exception.escaped", escape);
+            tagsCollection.Add("exception.message", exception.Message);
+            tagsCollection.Add("exception.type", exception.GetType().FullName);
+            tagsCollection.Add("exception.stacktrace", exception.StackTrace);
 
-			global::System.Diagnostics.ActivityEvent recordExceptionEvent = new(name: "exception", timestamp: default, tags: tagsCollection);
+            global::System.Diagnostics.ActivityEvent recordExceptionEvent = new(name: "exception", timestamp: default, tags: tagsCollection);
 
-			activity.AddEvent(recordExceptionEvent);
-		}
+            activity.AddEvent(recordExceptionEvent);
+        }
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public System.Diagnostics.Activity? GettingEntityFromStore(int entityId, string serviceUrl)
-		{
-			if (!_activitySource.HasListeners())
-			{
-				return null;
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.Diagnostics.Activity? GettingEntityFromStore(int entityId, string serviceUrl)
+        {
+            if (!_activitySource.HasListeners())
+            {
+                return null;
+            }
 
-			global::System.Diagnostics.Activity? activityGettingEntityFromStore = _activitySource.StartActivity(name: "GettingEntityFromStore", kind: global::System.Diagnostics.ActivityKind.Internal, parentId: default, tags: default, links: default, startTime: default);
+            global::System.Diagnostics.Activity? activityGettingEntityFromStore = _activitySource.StartActivity(name: "GettingEntityFromStore", kind: global::System.Diagnostics.ActivityKind.Internal, parentId: default, tags: default, links: default, startTime: default);
 
-			if (activityGettingEntityFromStore != null)
-			{
-				activityGettingEntityFromStore.SetTag("entityid", entityId);
-			}
+            if (activityGettingEntityFromStore != null)
+            {
+                activityGettingEntityFromStore.SetTag("entityid", entityId);
+            }
 
-			if (activityGettingEntityFromStore != null)
-			{
-				activityGettingEntityFromStore.SetBaggage("serviceurl", serviceUrl);
-			}
+            if (activityGettingEntityFromStore != null)
+            {
+                activityGettingEntityFromStore.SetBaggage("serviceurl", serviceUrl);
+            }
 
-			return activityGettingEntityFromStore;
-		}
+            return activityGettingEntityFromStore;
+        }
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public void GetDuration(System.Diagnostics.Activity? activity, int durationInMS)
-		{
-			if (!_activitySource.HasListeners())
-			{
-				return;
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public void GetDuration(System.Diagnostics.Activity? activity, int durationInMS)
+        {
+            if (!_activitySource.HasListeners())
+            {
+                return;
+            }
 
-			if (activity != null)
-			{
-				global::System.Diagnostics.ActivityTagsCollection tagsCollectionGetDuration = new();
-				tagsCollectionGetDuration.Add("durationinms", durationInMS);
+            if (activity != null)
+            {
+                global::System.Diagnostics.ActivityTagsCollection tagsCollectionGetDuration = new();
+                tagsCollectionGetDuration.Add("durationinms", durationInMS);
 
-				global::System.Diagnostics.ActivityEvent activityEventGetDuration = new(name: "GetDuration", timestamp: default, tags: tagsCollectionGetDuration);
+                global::System.Diagnostics.ActivityEvent activityEventGetDuration = new(name: "GetDuration", timestamp: default, tags: tagsCollectionGetDuration);
 
-				activity.AddEvent(activityEventGetDuration);
-			}
-		}
+                activity.AddEvent(activityEventGetDuration);
+            }
+        }
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public void RetrievedEntity(System.Diagnostics.Activity? activity, float totalValue, int lastUpdatedByUserId)
-		{
-			if (!_activitySource.HasListeners())
-			{
-				return;
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public void RetrievedEntity(System.Diagnostics.Activity? activity, float totalValue, int lastUpdatedByUserId)
+        {
+            if (!_activitySource.HasListeners())
+            {
+                return;
+            }
 
-			if (activity != null)
-			{
-				activity.SetTag("totalvalue", totalValue);
-				activity.SetTag("lastupdatedbyuserid", lastUpdatedByUserId);
-			}
-		}
+            if (activity != null)
+            {
+                activity.SetTag("totalvalue", totalValue);
+                activity.SetTag("lastupdatedbyuserid", lastUpdatedByUserId);
+            }
+        }
 
-	}
+    }
 }
 ```
 
@@ -192,88 +192,88 @@ namespace SampleApp.Host.Services
 
 namespace SampleApp.Host.Services
 {
-	sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
-	{
-		readonly global::Microsoft.Extensions.Logging.ILogger<global::SampleApp.Host.Services.IEntityStoreTelemetry> _logger;
+    sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
+    {
+        readonly global::Microsoft.Extensions.Logging.ILogger<global::SampleApp.Host.Services.IEntityStoreTelemetry> _logger;
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public void ProcessingEntity(int entityId, string updateState)
-		{
-			if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
-			{
-				return;
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public void ProcessingEntity(int entityId, string updateState)
+        {
+            if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
+            {
+                return;
+            }
 
-			var state = global::Microsoft.Extensions.Logging.LoggerMessageHelper.ThreadLocalState;
-			state.ReserveTagSpace(3);
+            var state = global::Microsoft.Extensions.Logging.LoggerMessageHelper.ThreadLocalState;
+            state.ReserveTagSpace(3);
 
-			state.TagArray[0] = new("{OriginalFormat}", "ProcessingEntity: EntityId = {EntityId}, UpdateState = {UpdateState}");
-			state.TagArray[1] = new("entityId", entityId);
-			state.TagArray[2] = new("updateState", updateState);
+            state.TagArray[0] = new("{OriginalFormat}", "ProcessingEntity: EntityId = {EntityId}, UpdateState = {UpdateState}");
+            state.TagArray[1] = new("entityId", entityId);
+            state.TagArray[2] = new("updateState", updateState);
 
-			_logger.Log(
-				global::Microsoft.Extensions.Logging.LogLevel.Information,
-				new (1928055243, nameof(ProcessingEntity)),
-				state,
-				null,
-				[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-				static string (s, _) =>
-				{
-					var v0 = s.TagArray[1].Value ?? "(null)";
-					var v1 = s.TagArray[2].Value ?? "(null)";
-
-#if NET
-					return string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"ProcessingEntity: EntityId = {v0}, UpdateState = {v1}");
-#else
-					return global::System.FormattableString.Invariant($"ProcessingEntity: EntityId = {v0}, UpdateState = {v1}");
-#endif
-				}
-			);
-
-			state.Clear();
-		}
-
-
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public void ProcessingAnotherEntity(int entityId, string updateState)
-		{
-			if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
-			{
-				return;
-			}
-
-			var state = global::Microsoft.Extensions.Logging.LoggerMessageHelper.ThreadLocalState;
-			state.ReserveTagSpace(3);
-
-			state.TagArray[0] = new("{OriginalFormat}", "ProcessingAnotherEntity: EntityId = {EntityId}, UpdateState = {UpdateState}");
-			state.TagArray[1] = new("entityId", entityId);
-			state.TagArray[2] = new("updateState", updateState);
-
-			_logger.Log(
-				global::Microsoft.Extensions.Logging.LogLevel.Information,
-				new (1125964694, nameof(ProcessingAnotherEntity)),
-				state,
-				null,
-				[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-				static string (s, _) =>
-				{
-					var v0 = s.TagArray[1].Value ?? "(null)";
-					var v1 = s.TagArray[2].Value ?? "(null)";
+            _logger.Log(
+                global::Microsoft.Extensions.Logging.LogLevel.Information,
+                new(1928055243, nameof(ProcessingEntity)),
+                state,
+                null,
+                [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+            static string (s, _) =>
+                {
+                    var v0 = s.TagArray[1].Value ?? "(null)";
+                    var v1 = s.TagArray[2].Value ?? "(null)";
 
 #if NET
-					return string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"ProcessingAnotherEntity: EntityId = {v0}, UpdateState = {v1}");
+                    return string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"ProcessingEntity: EntityId = {v0}, UpdateState = {v1}");
 #else
-					return global::System.FormattableString.Invariant($"ProcessingAnotherEntity: EntityId = {v0}, UpdateState = {v1}");
+                    return global::System.FormattableString.Invariant($"ProcessingEntity: EntityId = {v0}, UpdateState = {v1}");
 #endif
-				}
-			);
+                }
+            );
 
-			state.Clear();
-		}
+            state.Clear();
+        }
 
-	}
+
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public void ProcessingAnotherEntity(int entityId, string updateState)
+        {
+            if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
+            {
+                return;
+            }
+
+            var state = global::Microsoft.Extensions.Logging.LoggerMessageHelper.ThreadLocalState;
+            state.ReserveTagSpace(3);
+
+            state.TagArray[0] = new("{OriginalFormat}", "ProcessingAnotherEntity: EntityId = {EntityId}, UpdateState = {UpdateState}");
+            state.TagArray[1] = new("entityId", entityId);
+            state.TagArray[2] = new("updateState", updateState);
+
+            _logger.Log(
+                global::Microsoft.Extensions.Logging.LogLevel.Information,
+                new(1125964694, nameof(ProcessingAnotherEntity)),
+                state,
+                null,
+                [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+            static string (s, _) =>
+                {
+                    var v0 = s.TagArray[1].Value ?? "(null)";
+                    var v1 = s.TagArray[2].Value ?? "(null)";
+
+#if NET
+                    return string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"ProcessingAnotherEntity: EntityId = {v0}, UpdateState = {v1}");
+#else
+                    return global::System.FormattableString.Invariant($"ProcessingAnotherEntity: EntityId = {v0}, UpdateState = {v1}");
+#endif
+                }
+            );
+
+            state.Clear();
+        }
+
+    }
 }
 ```
 
@@ -296,58 +296,58 @@ namespace SampleApp.Host.Services
 
 sealed partial class EntityStoreTelemetryCore : global::IEntityStoreTelemetry
 {
- readonly global::Microsoft.Extensions.Logging.ILogger<global::IEntityStoreTelemetry> _logger;
+    readonly global::Microsoft.Extensions.Logging.ILogger<global::IEntityStoreTelemetry> _logger;
 
- static readonly global::System.Func<global::Microsoft.Extensions.Logging.ILogger, int, global::System.IDisposable?> _aScopedLogEntryAction = global::Microsoft.Extensions.Logging.LoggerMessage.DefineScope<int>("AScopedLogEntry: ParentEntityId = {ParentEntityId}");
- static readonly global::System.Action<global::Microsoft.Extensions.Logging.ILogger, int, string, global::System.Exception?> _logMessageAction = global::Microsoft.Extensions.Logging.LoggerMessage.Define<int, string>(global::Microsoft.Extensions.Logging.LogLevel.Information, new global::Microsoft.Extensions.Logging.EventId(1180592680, "LogMessage"), "LogMessage: EntityId = {EntityId}, UpdateState = {UpdateState}");
- static readonly global::System.Action<global::Microsoft.Extensions.Logging.ILogger, int, string, global::System.Exception?> _explicitInfoMessageAction = global::Microsoft.Extensions.Logging.LoggerMessage.Define<int, string>(global::Microsoft.Extensions.Logging.LogLevel.Information, new global::Microsoft.Extensions.Logging.EventId(1861353128, "ExplicitInfoMessage"), "ExplicitInfoMessage: EntityId = {EntityId}, UpdateState = {UpdateState}");
- static readonly global::System.Action<global::Microsoft.Extensions.Logging.ILogger, int, global::System.Exception?> _explicitErrorMessageAction = global::Microsoft.Extensions.Logging.LoggerMessage.Define<int>(global::Microsoft.Extensions.Logging.LogLevel.Error, new global::Microsoft.Extensions.Logging.EventId(1928434156, "ExplicitErrorMessage"), "An explicit error message. The entity Id is {EntityId}, and the error is {Exception}.");
+    static readonly global::System.Func<global::Microsoft.Extensions.Logging.ILogger, int, global::System.IDisposable?> _aScopedLogEntryAction = global::Microsoft.Extensions.Logging.LoggerMessage.DefineScope<int>("AScopedLogEntry: ParentEntityId = {ParentEntityId}");
+    static readonly global::System.Action<global::Microsoft.Extensions.Logging.ILogger, int, string, global::System.Exception?> _logMessageAction = global::Microsoft.Extensions.Logging.LoggerMessage.Define<int, string>(global::Microsoft.Extensions.Logging.LogLevel.Information, new global::Microsoft.Extensions.Logging.EventId(1180592680, "LogMessage"), "LogMessage: EntityId = {EntityId}, UpdateState = {UpdateState}");
+    static readonly global::System.Action<global::Microsoft.Extensions.Logging.ILogger, int, string, global::System.Exception?> _explicitInfoMessageAction = global::Microsoft.Extensions.Logging.LoggerMessage.Define<int, string>(global::Microsoft.Extensions.Logging.LogLevel.Information, new global::Microsoft.Extensions.Logging.EventId(1861353128, "ExplicitInfoMessage"), "ExplicitInfoMessage: EntityId = {EntityId}, UpdateState = {UpdateState}");
+    static readonly global::System.Action<global::Microsoft.Extensions.Logging.ILogger, int, global::System.Exception?> _explicitErrorMessageAction = global::Microsoft.Extensions.Logging.LoggerMessage.Define<int>(global::Microsoft.Extensions.Logging.LogLevel.Error, new global::Microsoft.Extensions.Logging.EventId(1928434156, "ExplicitErrorMessage"), "An explicit error message. The entity Id is {EntityId}, and the error is {Exception}.");
 
- [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
- [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
- public global::System.IDisposable? AScopedLogEntry(int parentEntityId)
- {
-    return _aScopedLogEntryAction(_logger, parentEntityId);
- }
-
-
- [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
- [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
- public void LogMessage(int entityId, string updateState)
- {
-    if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public global::System.IDisposable? AScopedLogEntry(int parentEntityId)
     {
-     return;
+        return _aScopedLogEntryAction(_logger, parentEntityId);
     }
 
-    _logMessageAction(_logger, entityId, updateState, null);
- }
 
-
- [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
- [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
- public void ExplicitInfoMessage(int entityId, string updateState)
- {
-    if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public void LogMessage(int entityId, string updateState)
     {
-     return;
+        if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
+        {
+            return;
+        }
+
+        _logMessageAction(_logger, entityId, updateState, null);
     }
 
-    _explicitInfoMessageAction(_logger, entityId, updateState, null);
- }
 
-
- [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
- [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
- public void ExplicitErrorMessage(int entityId, System.Exception exception)
- {
-    if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Error))
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public void ExplicitInfoMessage(int entityId, string updateState)
     {
-     return;
+        if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Information))
+        {
+            return;
+        }
+
+        _explicitInfoMessageAction(_logger, entityId, updateState, null);
     }
 
-    _explicitErrorMessageAction(_logger, entityId, exception);
- }
+
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0")]
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    public void ExplicitErrorMessage(int entityId, System.Exception exception)
+    {
+        if (!_logger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Error))
+        {
+            return;
+        }
+
+        _explicitErrorMessageAction(_logger, entityId, exception);
+    }
 
 }
 ```
@@ -373,68 +373,68 @@ sealed partial class EntityStoreTelemetryCore : global::IEntityStoreTelemetry
 
 namespace SampleApp.Host.Services
 {
-	[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-	sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
-	{
-		global::System.Diagnostics.Metrics.Meter _meter = default!;
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+    sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
+    {
+        global::System.Diagnostics.Metrics.Meter _meter = default!;
 
-		global::System.Diagnostics.Metrics.Counter<int>? _retrievingEntityInstrument = null;
+        global::System.Diagnostics.Metrics.Counter<int>? _retrievingEntityInstrument = null;
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		public EntityStoreTelemetryCore(global::Microsoft.Extensions.Logging.ILogger<global::SampleApp.Host.Services.IEntityStoreTelemetry> logger, global::System.Diagnostics.Metrics.IMeterFactory meterFactory)
-		{
-			_logger = logger;
-			InitializeMeters(meterFactory);
-		}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        public EntityStoreTelemetryCore(global::Microsoft.Extensions.Logging.ILogger<global::SampleApp.Host.Services.IEntityStoreTelemetry> logger, global::System.Diagnostics.Metrics.IMeterFactory meterFactory)
+        {
+            _logger = logger;
+            InitializeMeters(meterFactory);
+        }
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		void InitializeMeters(global::System.Diagnostics.Metrics.IMeterFactory meterFactory)
-		{
-			if (_meter != null)
-			{
-				throw new global::System.Exception("The meters have already been initialized.");
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        void InitializeMeters(global::System.Diagnostics.Metrics.IMeterFactory meterFactory)
+        {
+            if (_meter != null)
+            {
+                throw new global::System.Exception("The meters have already been initialized.");
+            }
 
-			global::System.Collections.Generic.Dictionary<string, object?> meterTags = new();
+            global::System.Collections.Generic.Dictionary<string, object?> meterTags = new();
 
-			PopulateMeterTags(meterTags);
+            PopulateMeterTags(meterTags);
 
-			_meter = meterFactory.Create(new global::System.Diagnostics.Metrics.MeterOptions("EntityStoreTelemetry")
-			{
-				Version = null,
-				Tags = meterTags
-			});
+            _meter = meterFactory.Create(new global::System.Diagnostics.Metrics.MeterOptions("EntityStoreTelemetry")
+            {
+                Version = null,
+                Tags = meterTags
+            });
 
-			global::System.Collections.Generic.Dictionary<string, object?> retrievingEntityTags = new();
+            global::System.Collections.Generic.Dictionary<string, object?> retrievingEntityTags = new();
 
-			PopulateRetrievingEntityTags(retrievingEntityTags);
+            PopulateRetrievingEntityTags(retrievingEntityTags);
 
-			_retrievingEntityInstrument = _meter.CreateCounter<int>(name: "retrievingentity", unit: null, description: null, tags: retrievingEntityTags);
-		}
+            _retrievingEntityInstrument = _meter.CreateCounter<int>(name: "retrievingentity", unit: null, description: null, tags: retrievingEntityTags);
+        }
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		partial void PopulateMeterTags(global::System.Collections.Generic.Dictionary<string, object?> meterTags);
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        partial void PopulateMeterTags(global::System.Collections.Generic.Dictionary<string, object?> meterTags);
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		partial void PopulateRetrievingEntityTags(global::System.Collections.Generic.Dictionary<string, object?> instrumentTags);
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        partial void PopulateRetrievingEntityTags(global::System.Collections.Generic.Dictionary<string, object?> instrumentTags);
 
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public void RetrievingEntity(int entityId)
-		{
-			if (_retrievingEntityInstrument == null)
-			{
-				return;
-			}
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public void RetrievingEntity(int entityId)
+        {
+            if (_retrievingEntityInstrument == null)
+            {
+                return;
+            }
 
-			global::System.Diagnostics.TagList retrievingEntityTagList = new();
+            global::System.Diagnostics.TagList retrievingEntityTagList = new();
 
-			retrievingEntityTagList.Add("entityid", entityId);
+            retrievingEntityTagList.Add("entityid", entityId);
 
-			_retrievingEntityInstrument.Add(1, tagList: retrievingEntityTagList);
-		}
-	}
+            _retrievingEntityInstrument.Add(1, tagList: retrievingEntityTagList);
+        }
+    }
 }
 ```
 
@@ -457,16 +457,16 @@ namespace SampleApp.Host.Services
 
 namespace Microsoft.Extensions.DependencyInjection
 {
-	[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-	static class EntityStoreTelemetryCoreDIExtension
-	{
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
-		[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-		public static global::Microsoft.Extensions.DependencyInjection.IServiceCollection AddEntityStoreTelemetry(this global::Microsoft.Extensions.DependencyInjection.IServiceCollection services)
-		{
-			return services.AddSingleton<global::SampleApp.Host.Services.IEntityStoreTelemetry, global::SampleApp.Host.Services.EntityStoreTelemetryCore>();
-		}
-	}
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+    static class EntityStoreTelemetryCoreDIExtension
+    {
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public static global::Microsoft.Extensions.DependencyInjection.IServiceCollection AddEntityStoreTelemetry(this global::Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+        {
+            return services.AddSingleton<global::SampleApp.Host.Services.IEntityStoreTelemetry, global::SampleApp.Host.Services.EntityStoreTelemetryCore>();
+        }
+    }
 }
 ```
