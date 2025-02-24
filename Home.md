@@ -7,6 +7,7 @@ This approach allows for:
 - Faster iteration cycles - simply create the method on your interface and the implementation will be automatically generated
 - Easy mocking/ substitution for testing - a full sample project, including tests can be found [here](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/SampleApp)
 - Built-in dependency injection helper generation
+
 Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), which supports the following frameworks:
 
 - .NET Framework 4.7.2, or higher
