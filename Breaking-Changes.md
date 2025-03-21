@@ -18,7 +18,8 @@ interface IServiceTelemetry
 }
 ```
 
-In v1 and v2, the default event name for `LogAThing` would have been `Service.LogAThing`. As of v3, the default has changed to `LogAThing`.
+> [!IMPORTANT]
+> In v1 and v2, the default event name for `LogAThing` would have been `Service.LogAThing`. As of v3, the default has changed to `LogAThing`.
 
 This is supported by the following changes to the `LogPrefixType`'s field.
 
