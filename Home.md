@@ -47,7 +47,11 @@ The documentation for each generation target ([activity](./Activities), [logging
 
 By default each interface used as a source for generation includes an extension method for registering it with an `IServiceCollection` instance. More details can be found in [Generation](./Generation).
 
-> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting). In .NET, Activities, Events, and Metrics refer to additional properties captured at creation, recording, or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation we will use the term tags to describe these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
+> [!TIP]
+> You can mix-and-match generation targets within a single interface, however the ability to infer is more limited. This is called [multi-targeting](./Multi-Targeting).
+
+> [!NOTE]
+> In .NET, Activities, Events, and Metrics refer to additional properties captured at creation, recording, or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation, we will use the term tags to describe these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 
 An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder. Information can be found [here](./Sample-Application).
 
@@ -91,7 +95,8 @@ More information can be found [here](./Activities).
 
 Basic example of a structured logging-based interface.
 
-Note the `ProcessingWorkItem` method returns an `IDisposable?`, this is a scoped log entry.
+> [!NOTE]
+> The `ProcessingWorkItem` method returns an `IDisposable?`, this is a scoped log entry.
 
 All of the parameters are passed into the logger methods as properties.
 
@@ -121,6 +126,7 @@ This example shows each meter type currently supported. Note the `Counter` attri
 
 Non-auto increment meters must specify a measurement with one of the valid types: `byte`, `short`, `int`, `long`, `float`, `double`, and `decimal`.
 
+> [!NOTE]
 > Observable types must always have a `System.Func<>` with one of the following supported types:
 >
 > - Any one of the following supported measurement types: `byte`, `short`, `int`, `long`, `float`, `double`, or `decimal`
