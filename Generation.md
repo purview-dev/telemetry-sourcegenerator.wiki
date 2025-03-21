@@ -26,7 +26,8 @@ When called, the source interface is added to the services collection as a singl
 
 The generation can be disabled by setting `TelemetryGenerationAttribute.GenerateDependencyExtension` to `false` at the assembly level or on a per-interface basis.
 
-> **Note**: this requires adding the NuGet package [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection).
+> [!NOTE]
+> For the generation to compile, make sure the NuGet package [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) is referenced.
 
 ### Excluding Methods
 
