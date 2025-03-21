@@ -88,6 +88,7 @@ When used on an array or `IEnumerable` parameter, enables the logged output of i
 
 Anything greater than this value generates the [`TSG2008`](./Diagnostics) diagnostic warning.
 
+> [!NOTE]
 > This warning diagnostic can be ignored, but ensure you test your application performance thoroughly.
 
 | Value | Description |
