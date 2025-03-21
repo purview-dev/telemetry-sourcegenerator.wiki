@@ -20,7 +20,8 @@ We also support the generation of scoped loggers.
 
 All log generation is achieved using the [LoggerMessage](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loggermessage) class, as part of the [high-performance logging](https://learn.microsoft.com/en-us/dotnet/core/extensions/high-performance-logging) libraries.
 
-> **Note**: that the maximum number of parameters allowed by the `LoggerMessage` class is **6**, plus one optional `Exception`. You must also reference the `Microsoft.Extensions.Logging` package on [NuGet](https://www.nuget.org/packages/Microsoft.Extensions.Logging/).
+> [!WARNING]
+> The maximum number of parameters allowed by the `LoggerMessage` class is **6**, plus one optional `Exception`. You must also reference the `Microsoft.Extensions.Logging` package on [NuGet](https://www.nuget.org/packages/Microsoft.Extensions.Logging/).
 
 ### Log Generation
 
