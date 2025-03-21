@@ -7,6 +7,7 @@ To signal an interface for activity target generation, decorate the interface wi
 - Interface: `ActivitySourceAttribute.Name`
 - Assembly: `ActivitySourceGenerationAttribute.Name`
 
+> [!IMPORTANT]
 > If no activity source name is found, it defaults to `purview` and the [`TSG3001`](./Diagnostics#Activities) diagnostic is generated.
 
 ### Activity, Event or Context
