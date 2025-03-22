@@ -354,6 +354,7 @@ sealed partial class EntityStoreTelemetryCore : global::IEntityStoreTelemetry
 
 ### Metrics Output
 
+> [!NOTE]
 > Note here the constructor, which accounts for both the `IMeterFactory`, and the `ILogger`.
 
 ```csharp
