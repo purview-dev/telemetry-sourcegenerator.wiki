@@ -5,7 +5,7 @@ Generates [`ActivitySource`](https://learn.microsoft.com/en-us/dotnet/api/system
 This approach allows for:
 
 - Faster iteration cycles - simply create the method on your interface and the implementation will be automatically generated
-- Easy mocking/ substitution for testing - a full sample project, including tests can be found [here](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/SampleApp)
+- Easy mocking/ substitution for testing - a full sample project, including tests can be found [here](https://github.com/kjldev/purview-telemetry-sourcegenerator/tree/main/samples/SampleApp)
 - Built-in dependency injection helper generation
 
 Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), which supports the following frameworks:
@@ -33,7 +33,7 @@ All marker attributes are generated as conditional, meaning they will not be pre
 Reference in your `.csproj` or `Directory.Build.props` file:
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.0.0">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.1.0">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
 </PackageReference>
@@ -53,7 +53,7 @@ By default each interface used as a source for generation includes an extension 
 > [!NOTE]
 > In .NET, Activities, Events, and Metrics refer to additional properties captured at creation, recording, or observation time as **tags**. However, in Open Telemetry these are referred to as **attributes**. As this source generator makes extensive use of marker attributes to control source code generation, we will use the term tags to describe these properties, and attributes as the .NET [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute) type not as the Open Telemetry definition.
 
-An example project is available in the [samples](https://github.com/purview-dev/purview-telemetry-sourcegenerator/tree/main/samples/) folder. Information can be found [here](./Sample-Application).
+An example project is available in the [samples](https://github.com/kjldev/purview-telemetry-sourcegenerator/tree/main/samples/) folder. Information can be found [here](./Sample-Application).
 
 ### Activities
 
