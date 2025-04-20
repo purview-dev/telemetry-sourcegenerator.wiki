@@ -2,7 +2,7 @@
 
 Each generated target (Activity, Logging, Metrics) will produce a partial class implementing its part of the output, plus an additional class for the Dependency Injection integration.
 
-If we take the example from the[`README.md`](https://github.com/purview-dev/purview-telemetry-sourcegenerator/blob/main/README.md):
+If we take the example from the[`README.md`](https://github.com/kjldev/purview-telemetry-sourcegenerator/blob/main/README.md):
 
 ```csharp
 using Purview.Telemetry.Activities;
@@ -88,7 +88,7 @@ namespace SampleApp.Host.Services
     {
         readonly static global::System.Diagnostics.ActivitySource _activitySource = new("sample-weather-app");
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         static void RecordExceptionInternal(global::System.Diagnostics.Activity? activity, global::System.Exception? exception, bool escape)
         {
@@ -107,7 +107,7 @@ namespace SampleApp.Host.Services
             activity.AddEvent(recordExceptionEvent);
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Diagnostics.Activity? GettingEntityFromStore(int entityId, string serviceUrl)
         {
@@ -131,7 +131,7 @@ namespace SampleApp.Host.Services
             return activityGettingEntityFromStore;
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void GetDuration(System.Diagnostics.Activity? activity, int durationInMS)
         {
@@ -151,7 +151,7 @@ namespace SampleApp.Host.Services
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void RetrievedEntity(System.Diagnostics.Activity? activity, float totalValue, int lastUpdatedByUserId)
         {
@@ -196,7 +196,7 @@ namespace SampleApp.Host.Services
     {
         readonly global::Microsoft.Extensions.Logging.ILogger<global::SampleApp.Host.Services.IEntityStoreTelemetry> _logger;
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void ProcessingEntity(int entityId, string updateState)
         {
@@ -217,7 +217,7 @@ namespace SampleApp.Host.Services
                 new(1928055243, nameof(ProcessingEntity)),
                 state,
                 null,
-                [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+                [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
                 static string (s, _) =>
                 {
                     var v0 = s.TagArray[1].Value ?? "(null)";
@@ -235,7 +235,7 @@ namespace SampleApp.Host.Services
         }
 
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void ProcessingAnotherEntity(int entityId, string updateState)
         {
@@ -256,7 +256,7 @@ namespace SampleApp.Host.Services
                 new(1125964694, nameof(ProcessingAnotherEntity)),
                 state,
                 null,
-                [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+                [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
                 static string (s, _) =>
                 {
                     var v0 = s.TagArray[1].Value ?? "(null)";
@@ -374,21 +374,21 @@ sealed partial class EntityStoreTelemetryCore : global::IEntityStoreTelemetry
 
 namespace SampleApp.Host.Services
 {
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
     sealed partial class EntityStoreTelemetryCore : global::SampleApp.Host.Services.IEntityStoreTelemetry
     {
         global::System.Diagnostics.Metrics.Meter _meter = default!;
 
         global::System.Diagnostics.Metrics.Counter<int>? _retrievingEntityInstrument = null;
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         public EntityStoreTelemetryCore(global::Microsoft.Extensions.Logging.ILogger<global::SampleApp.Host.Services.IEntityStoreTelemetry> logger, global::System.Diagnostics.Metrics.IMeterFactory meterFactory)
         {
             _logger = logger;
             InitializeMeters(meterFactory);
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         void InitializeMeters(global::System.Diagnostics.Metrics.IMeterFactory meterFactory)
         {
@@ -414,13 +414,13 @@ namespace SampleApp.Host.Services
             _retrievingEntityInstrument = _meter.CreateCounter<int>(name: "retrievingentity", unit: null, description: null, tags: retrievingEntityTags);
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         partial void PopulateMeterTags(global::System.Collections.Generic.Dictionary<string, object?> meterTags);
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         partial void PopulateRetrievingEntityTags(global::System.Collections.Generic.Dictionary<string, object?> instrumentTags);
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void RetrievingEntity(int entityId)
         {
@@ -458,11 +458,11 @@ namespace SampleApp.Host.Services
 
 namespace Microsoft.Extensions.DependencyInjection
 {
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     static class EntityStoreTelemetryCoreDIExtension
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Purview.Telemetry.SourceGenerator", "3.1.0.0")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::Microsoft.Extensions.DependencyInjection.IServiceCollection AddEntityStoreTelemetry(this global::Microsoft.Extensions.DependencyInjection.IServiceCollection services)
         {
