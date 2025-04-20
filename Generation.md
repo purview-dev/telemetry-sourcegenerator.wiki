@@ -15,6 +15,7 @@ This attribute is permitted on both the assembly and interface. Although take ca
 | GenerateDependencyExtension | `bool` | Controls if the dependency injection class and extension method is generated. This defaults to `true`. |
 | ClassName | `string?` | Explicitly set the name of the class to be generated, rather than using the interface name. This defaults to `null`, meaning the interface name is used. |
 | DependencyInjectionClassName | `string?` | Similar to `ClassName`, but explicitly sets the name of the DI class name. |
+| DependencyInjectionClassIsPublic | `bool` | Setting this to `true` will generate the DI extension class as `public`, the default is `false`, which will make the class `internal`. |
 
 ### Dependency Injection
 
