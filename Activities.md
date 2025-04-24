@@ -10,7 +10,7 @@ To signal an interface for activity target generation, decorate the interface wi
 > [!IMPORTANT]
 > If no activity source name is found, it defaults to `purview` and the [`TSG3001`](./Diagnostics#Activities) diagnostic is generated.
 
-### Activity, Event or Context
+### Activity, Event, or Context
 
 When defining methods there are three types of supported:
 
@@ -87,11 +87,13 @@ The return type must be either `void`, `Activity` or `Activity?`. When returning
 
 ## Inferring
 
-### Activity, Event or Context Method
+### Activity, Event, or Context Method
 
 There are a few rules that allow you to skip explicitly specifying the type to generate. If the type is specified, these rules do not apply.
 
 If the method name ends with `Event` (case-sensitive), then this is the equivalent of using `EventAttribute`.
+
+Alternatively, if the method has any parameters, and the first one is an `Activity` then this will also be classified as an Event.
 
 If the method name ends with `Context` (case-sensitive), then this is the equivalent of using `ContextAttribute`.
 
