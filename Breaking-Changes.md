@@ -70,7 +70,7 @@ interface IMyTelemetry
 All attributes are now in the unified `Purview.Telemetry` namespace:
 
 | v3 Namespace | v4 Namespace | Affected Attributes |
-|--------------|--------------|---------------------|
+| --- | --- | --- |
 | `Purview.Telemetry.Activities` | `Purview.Telemetry` | `[ActivitySource]`, `[Activity]`, `[Event]`, `[Context]`, `[Baggage]` |
 | `Purview.Telemetry.Logging` | `Purview.Telemetry` | `[Logger]`, `[Log]`, `[Debug]`, `[Info]`, `[Warning]`, `[Error]`, `[Critical]` |
 | `Purview.Telemetry.Metrics` | `Purview.Telemetry` | `[Meter]`, `[Counter]`, `[AutoCounter]`, `[Histogram]`, `[Observable*]`, `[UpDownCounter]` |
@@ -99,7 +99,7 @@ v4 defaults to **OpenTelemetry semantic conventions** for generated telemetry na
 
 #### What Changed
 
-| Telemetry Type | v3 Behavior | v4 Default (OpenTelemetry) | Example Change |
+| Telemetry Type | v3 Behaviour | v4 Default (OpenTelemetry) | Example Change |
 |----------------|-------------|----------------------------|----------------|
 | **ActivitySource Name** | Assembly name lowercased | Assembly name casing preserved | `"myapp"` → `"MyApp"` |
 | **Activity Names** | Method name lowercased | Method name casing preserved | `"getentity"` → `"GetEntity"` |
@@ -214,11 +214,13 @@ You have three migration paths:
 **Best for:** New projects, or projects already using OpenTelemetry conventions
 
 Simply upgrade to v4 and update your:
+
 - Dashboard queries to use snake_case keys (`entity_id` instead of `entityid`)
 - Metric queries to use hierarchical names (`myapp.products.record.count` instead of `recordcount`)
 - Activity source names with proper casing (`MyApp` instead of `myapp`)
 
 **Benefits:**
+
 - Better interoperability with OpenTelemetry ecosystem
 - More readable telemetry data
 - Industry-standard naming conventions
@@ -320,16 +322,19 @@ public enum NamingConvention
 #### Impact Assessment
 
 **Low Impact Scenarios:**
+
 - New projects with no existing dashboards
 - Projects that don't query telemetry by specific field names
 - Projects using generic telemetry queries
 
 **Medium Impact Scenarios:**
+
 - Projects with basic dashboards that can be easily updated
 - Projects with moderate number of metric queries
 - Projects using standard OpenTelemetry tools
 
 **High Impact Scenarios:**
+
 - Projects with extensive custom dashboards
 - Projects with many hardcoded metric queries
 - Projects with automated alerting based on specific metric names

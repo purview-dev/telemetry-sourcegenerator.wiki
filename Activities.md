@@ -5,7 +5,7 @@
 
 All activity-related attributes are hosted within the `Purview.Telemetry` namespace.
 
-To signal an interface for activity target generation, decorate the interface with the `ActivitySourceAttribute`. 
+To signal an interface for activity target generation, decorate the interface with the `ActivitySourceAttribute`.
 
 ### ActivitySource Naming
 

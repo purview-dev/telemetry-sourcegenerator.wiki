@@ -48,6 +48,7 @@ This approach allows for:
 ## Migration & Breaking Changes
 
 **Upgrading from v3?** See the [Breaking Changes](./Breaking-Changes) guide for:
+
 - [Namespace Consolidation](./Breaking-Changes#namespace-consolidation) - All attributes now in `Purview.Telemetry`
 - [OpenTelemetry-Aligned Naming](./Breaking-Changes#opentelemetry-aligned-naming) - New default naming conventions
 
