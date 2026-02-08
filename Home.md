@@ -206,19 +206,30 @@ In this example, all method-based targets are explicitly set as inferring their 
 interface IServiceTelemetry
 {
     [Activity]
+    [Trace]
     Activity? StartAnActivity(string tagStringParam, [Baggage]int entityId);
 
     [Event]
+    [Info]
     void AnInterestingEvent(Activity? activity, float aTagValue);
 
+    [Error]
+    [Event]
+    [AutoCounter]
+    void AnError(Activity? activity, Exception ex);
+
     [Context]
+    [AutoCounter]
+    [Debug]
     void InterestingInfo(Activity? activity, float anotherTagValue, int intTagValue);
 
+    [Histogram]
     [Trace]
     void ProcessingEntity(int entityId, string property1);
 
-    [Counter(AutoIncrement = true)]
-    void AnAutoIncrement([Tag]int value);
+    [Info]
+    [Counter]
+    void ACounter([Tag]int value);
 }
 ```
 
