@@ -169,6 +169,27 @@ Used to determine when a method adds to parameters as either tags or baggage to 
 
 There are no properties on this attribute.
 
+### StatusDescriptionAttribute
+
+Used to mark a parameter as the status description for an Activity Event. This is typically used with events that set an error status code.
+
+**Usage:**
+```csharp
+[ActivitySource("MyApp")]
+interface IMyTelemetry
+{
+    [Event]
+    void OperationFailed(
+        Activity? activity,
+        [StatusDescription]string failureReason
+    );
+}
+```
+
+The parameter must be of type `string`. This attribute is only valid on Event methods, not Activity or Context methods.
+
+There are no properties on this attribute.
+
 ### EscapeAttribute
 
 Used to determine when a parameter is used as the escape value on an event-based method. The parameter must be a boolean.
