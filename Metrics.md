@@ -1,6 +1,9 @@
 ## Basics
 
-The types are hosted within the `Purview.Telemetry.Metrics` namespace, with the exception of the `TagAttribute` which is defined within `Purview.Telemetry`.
+> [!IMPORTANT]
+> **v4 Update:** All attributes are now in the unified `Purview.Telemetry` namespace. See [Breaking Changes](./Breaking-Changes#namespace-consolidation) for migration details.
+
+All metric-related attributes are hosted within the `Purview.Telemetry` namespace.
 
 To signal an interface for meter target generation, decorate the interface with the `MeterAttribute`. If the `MeterAttribute.Name` is not specified, the name of the interface, without the first 'I', will be used. For example `ICacheServiceTelemetry` would become `CacheServiceTelemetry`.
 

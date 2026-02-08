@@ -12,7 +12,10 @@ Also note that `ExpandEnumerableAttribute` has no affect if used in this type of
 
 ---
 
-The types are hosted within the `Purview.Telemetry.Logging` namespace.
+> [!IMPORTANT]
+> **v4 Update:** All attributes are now in the unified `Purview.Telemetry` namespace. See [Breaking Changes](./Breaking-Changes#namespace-consolidation) for migration details.
+
+All logging-related attributes are hosted within the `Purview.Telemetry` namespace.
 
 To signal an interface for logging target generation, decorate the interface with the `LoggerAttribute`. The signal for a method is the `LogAttribute`, where you can control various aspects of it's generation.
 
@@ -73,7 +76,7 @@ Used to enrol an interface in the source generation process.
 | --- | --- | --- |
 | DefaultLevel | [Microsoft.Extensions.Logging.LogLevel](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loglevel) | Determines the default level to use when one is not provided. Also available on construction. Defaults to `Information`. |
 | CustomPrefix | `string?` | Used when generating the log entry name's prefix. If this is set, the `PrefixType` is automatically set to `Custom`. Also available on construction. Defaults to `null`. |
-| PrefixType | `Purview.Telemetry.Logging.LogPrefixType` | Determines the type of prefix to use when generating the log entry name. Defaults to `Default`. |
+| PrefixType | `LogPrefixType` | Determines the type of prefix to use when generating the log entry name. Defaults to `Default`. |
 | DisableMSLoggingTelemetryGeneration | `bool` | Determines if the Generation v2 style of log generation is enabled or disabled. This defaults to `true`. |
 
 ### LoggerGenerationAttribute

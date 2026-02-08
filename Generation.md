@@ -10,12 +10,60 @@ By applying the `TelemetryGenerationAttribute` from the `Purview.Telemetry` name
 
 This attribute is permitted on both the assembly and interface. Although take care when using the `ClassName` and `DependencyInjectionClassName` at the assembly level, as they will clash.
 
-| Name | Type | Description |
-| --- | --- | --- |
-| GenerateDependencyExtension | `bool` | Controls if the dependency injection class and extension method is generated. This defaults to `true`. |
-| ClassName | `string?` | Explicitly set the name of the class to be generated, rather than using the interface name. This defaults to `null`, meaning the interface name is used. |
-| DependencyInjectionClassName | `string?` | Similar to `ClassName`, but explicitly sets the name of the DI class name. |
-| DependencyInjectionClassIsPublic | `bool` | Setting this to `true` will generate the DI extension class as `public`, the default is `false`, which will make the class `internal`. |
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| GenerateDependencyExtension | `bool` | `true` | Controls if the dependency injection class and extension method is generated. |
+| ClassName | `string?` | `null` | Explicitly set the name of the class to be generated, rather than using the interface name. When `null`, the interface name is used. |
+| DependencyInjectionClassName | `string?` | `null` | Similar to `ClassName`, but explicitly sets the name of the DI class name. |
+| DependencyInjectionClassIsPublic | `bool` | `false` | Setting this to `true` will generate the DI extension class as `public`, otherwise it's `internal`. |
+| **NamingConvention** | `NamingConvention` | `OpenTelemetry` | **NEW in v4:** Specifies which naming convention to use for generated telemetry names. See [Naming Conventions](#naming-conventions) below. |
+
+### Naming Conventions
+
+v4 introduces configurable naming conventions for generated telemetry. The default is `OpenTelemetry` which follows OpenTelemetry semantic conventions.
+
+**Available Options:**
+
+```csharp
+public enum NamingConvention
+{
+    Legacy = 0,          // v3 behavior: lowercase, smashed compounds
+    OpenTelemetry = 1    // v4 default: OTel conventions (dot.separated, snake_case)
+}
+```
+
+**Usage:**
+
+```csharp
+// Assembly-wide setting (affects all interfaces)
+[assembly: TelemetryGeneration(NamingConvention = NamingConvention.OpenTelemetry)]
+
+// Per-interface setting
+[TelemetryGeneration(NamingConvention = NamingConvention.Legacy)]
+[ActivitySource("MyApp")]
+interface ILegacyTelemetry
+{
+    // Uses v3-style naming
+}
+
+[TelemetryGeneration(NamingConvention = NamingConvention.OpenTelemetry)]
+[Meter("MyApp")]
+interface IModernMetrics
+{
+    // Uses OpenTelemetry-style naming
+}
+```
+
+**Impact on Generated Names:**
+
+| Element | Legacy (v3) | OpenTelemetry (v4) |
+|---------|-------------|-------------------|
+| ActivitySource names | `"myapp"` | `"MyApp"` |
+| Tag/Baggage keys | `"entityid"` | `"entity_id"` |
+| Metric instrument names | `"recordcount"` | `"myapp.products.record.count"` |
+| Metric tag keys | `"requestcount"` | `"request_count"` |
+
+See [Breaking Changes - OpenTelemetry-Aligned Naming](./Breaking-Changes#opentelemetry-aligned-naming) for detailed migration information.
 
 ### Dependency Injection
 

@@ -1,8 +1,15 @@
 ## Basics
 
-The types are hosted within the `Purview.Telemetry.Activities` namespace, with the exception of the `TagAttribute` which is defined within `Purview.Telemetry`.
+> [!IMPORTANT]
+> **v4 Update:** All attributes are now in the unified `Purview.Telemetry` namespace. See [Breaking Changes](./Breaking-Changes#namespace-consolidation) for migration details.
 
-To signal an interface for activity target generation, decorate the interface with the `ActivitySourceAttribute`. By default the activity source name is set to name of the assembly (lowercased), however you can override this on the interface or assembly level:
+All activity-related attributes are hosted within the `Purview.Telemetry` namespace.
+
+To signal an interface for activity target generation, decorate the interface with the `ActivitySourceAttribute`.
+
+### ActivitySource Naming
+
+In v4, the activity source name defaults to the assembly name with casing preserved (OpenTelemetry convention). You can override this on the interface or assembly level:
 
 - Interface: `ActivitySourceAttribute.Name`
 - Assembly: `ActivitySourceGenerationAttribute.Name`
@@ -159,6 +166,28 @@ Used to determine when a parameter is used to set baggage on either an Activity 
 ### ContextAttribute
 
 Used to determine when a method adds to parameters as either tags or baggage to an activity.
+
+There are no properties on this attribute.
+
+### StatusDescriptionAttribute
+
+Used to mark a parameter as the status description for an Activity Event. This is typically used with events that set an error status code.
+
+**Usage:**
+
+```csharp
+[ActivitySource("MyApp")]
+interface IMyTelemetry
+{
+    [Event]
+    void OperationFailed(
+        Activity? activity,
+        [StatusDescription]string failureReason
+    );
+}
+```
+
+The parameter must be of type `string`. This attribute is only valid on Event methods, not Activity or Context methods.
 
 There are no properties on this attribute.
 
