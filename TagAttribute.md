@@ -6,6 +6,7 @@
 The `TagAttribute` is used within [Activity](./Activities) and [Metric](./Metrics) generation to specify how parameters are added as tags.
 
 In **v4**, tag names follow the configured `NamingConvention`:
+
 - **OpenTelemetry** (default): Uses `snake_case` for compound words (e.g., `"entity_id"`)
 - **Legacy**: Uses lowercase smashed format (e.g., `"entityid"`)
 
@@ -43,6 +44,7 @@ interface IOrderTelemetry
 The tag name generation depends on the `NamingConvention` setting:
 
 **OpenTelemetry Convention (default):**
+
 ```csharp
 [Tag]int orderId       // Generated: "order_id"
 [Tag]string userName   // Generated: "user_name"
@@ -50,6 +52,7 @@ The tag name generation depends on the `NamingConvention` setting:
 ```
 
 **Legacy Convention:**
+
 ```csharp
 [Tag]int orderId       // Generated: "orderid"
 [Tag]string userName   // Generated: "username"
@@ -60,22 +63,26 @@ To change the convention, see [Generation - Naming Conventions](./Generation#nam
 ### Best Practices
 
 1. **Use explicit names for cross-service tags** - Prevents issues if parameter names change:
+
    ```csharp
    [Tag(Name = "trace.id")]string traceId
    ```
 
 2. **Use SkipOnNullOrEmpty for optional tags** - Avoids cluttering telemetry with null values:
+
    ```csharp
    [Tag(SkipOnNullOrEmpty = true)]string? optionalContext
    ```
 
 3. **Follow OpenTelemetry semantic conventions** - Use standard names like `http.method`, `http.status_code`, `service.name`:
+
    ```csharp
    [Tag(Name = "http.method")]string method
    [Tag(Name = "http.status_code")]int statusCode
    ```
 
 4. **Compound words**: Let v4's OpenTelemetry mode handle it automatically:
+
    ```csharp
    // Good - auto-transforms to "customer_id"
    [Tag]int customerId

@@ -11,6 +11,7 @@ Purview Telemetry Source Generator is a .NET incremental source generator that g
 ### Why use a source generator for telemetry?
 
 **Benefits:**
+
 - **Zero boilerplate** - No manual implementation code to write or maintain
 - **Type safety** - Compile-time validation of telemetry code
 - **Testability** - Easy to mock interfaces in unit tests
@@ -23,12 +24,6 @@ Purview Telemetry Source Generator is a .NET incremental source generator that g
 
 - .NET Framework 4.8 or higher
 - .NET 8 or higher
-
-### Can I use this in production?
-
-Yes! The library has been used in production environments. However, note that v4 is currently in prerelease (`4.0.0-prerelease.1`). For production use, you may want to:
-- Use the stable v3.x releases, or
-- Thoroughly test v4 prerelease in your environment before deploying
 
 ### Is this compatible with OpenTelemetry?
 
@@ -43,7 +38,7 @@ Add the NuGet package to your `.csproj`:
 ```xml
 <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.1">
   <PrivateAssets>all</PrivateAssets>
-  <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+  <IncludeAssets>analyzers</IncludeAssets>
 </PackageReference>
 ```
 
@@ -52,24 +47,29 @@ See [Getting Started](./Getting-Started) for more details.
 ### Why do I need `PrivateAssets` and `IncludeAssets`?
 
 These settings ensure the source generator runs at compile time without adding runtime dependencies:
+
 - `PrivateAssets="all"` - Prevents the package from being exposed to consuming projects
-- `IncludeAssets="runtime; build; native; contentfiles; analyzers"` - Includes only what's needed for source generation
+- `IncludeAssets="analyzers"` - Includes only what's needed for source generation
 
 ### Do I need any other packages?
 
 Depends on what you're generating:
 
 **For Activities:**
+
 - No additional packages required (uses `System.Diagnostics.Activity`)
 
 **For Logging:**
+
 - `Microsoft.Extensions.Logging.Abstractions` (usually already in your project)
 - Optionally: `Microsoft.Extensions.Telemetry.Abstractions` for Generation v2 features
 
 **For Metrics:**
+
 - No additional packages required (uses `System.Diagnostics.Metrics`)
 
 **For Dependency Injection:**
+
 - `Microsoft.Extensions.DependencyInjection.Abstractions` (usually already in your project)
 
 ### How do I view the generated code?
@@ -89,18 +89,21 @@ Generated files appear in `obj/Debug|Release/generated/Purview.Telemetry.SourceG
 ### When should I use Activities vs Logging vs Metrics?
 
 **Use Activities when:**
+
 - Tracking distributed operations across services
 - Measuring end-to-end request latency
 - Creating trace spans for observability
 - Correlating related operations
 
 **Use Logging when:**
+
 - Recording events or state changes
 - Debugging issues with structured data
 - Auditing user actions
 - Recording error details and stack traces
 
 **Use Metrics when:**
+
 - Counting occurrences (requests, errors, events)
 - Measuring distributions (latency, size, duration)
 - Tracking gauges (queue depth, memory usage)
@@ -111,6 +114,7 @@ Generated files appear in `obj/Debug|Release/generated/Purview.Telemetry.SourceG
 ### Why does my Activity method return `Activity?` instead of `Activity`?
 
 Activities can be `null` if:
+
 - No listeners are subscribed to the ActivitySource
 - Sampling determined the activity shouldn't be recorded
 
@@ -142,12 +146,14 @@ Use baggage sparingly as it increases overhead. Use tags for most properties.
 ### What's the difference between Generation v1 and v2?
 
 **Generation v2** (default when `Microsoft.Extensions.Telemetry.Abstractions` is available):
+
 - Uses newer logging telemetry abstractions
 - Supports dynamic message template generation
 - Can enumerate arrays/IEnumerables as log properties
 - More closely matches `Microsoft.Gen.Logging` output
 
 **Generation v1** (legacy):
+
 - Uses older high-performance logging pattern
 - Simpler generated code
 - Doesn't require `Microsoft.Extensions.Telemetry.Abstractions`
@@ -177,6 +183,7 @@ using (telemetry.ProcessingOrder(orderId))
 ### Can I customize log message templates?
 
 Not directly in v4. The message template is generated from the method name and parameters. If you need custom templates, you can:
+
 1. Use the `[Exclude]` attribute and implement the method manually
 2. Name your methods descriptively to generate meaningful messages
 
@@ -219,10 +226,12 @@ telemetry.ItemProcessed("widget");  // Adds 1 to counter
 ### When should I use Histogram vs Counter?
 
 **Use Counter when:**
+
 - Counting discrete events (requests, errors, completions)
 - Values only go up (monotonically increasing)
 
 **Use Histogram when:**
+
 - Recording distributions (latency, size, duration)
 - Want percentiles (p50, p95, p99)
 - Values can vary widely
@@ -238,6 +247,7 @@ void RequestDuration([InstrumentMeasurement]int ms, [Tag]string endpoint);  // T
 ### What are Observable metrics and when should I use them?
 
 Observable metrics (Counter, Gauge, UpDownCounter) are "pull-based" - the collector calls your function to get the current value. Use them for:
+
 - Values that already exist (memory usage, queue depth, cache size)
 - Expensive calculations you don't want to perform on every update
 - Periodic sampling of state
@@ -293,10 +303,12 @@ interface IMyTelemetry
 ### What's the difference between single-target and multi-target interfaces?
 
 **Single-target** - Interface has only one class-level attribute (`[ActivitySource]`, `[Logger]`, or `[Meter]`):
+
 - Can infer some method-level attributes
 - Simpler method signatures
 
 **Multi-target** - Interface has multiple class-level attributes:
+
 - Must explicitly specify all method-level attributes
 - No inference (to avoid ambiguity)
 - More powerful (one method generates multiple telemetry types)
@@ -415,11 +427,13 @@ This reverts to v3-style naming (lowercase, smashed compounds). See [OpenTelemet
 ### Will v4 break my dashboards/queries?
 
 Only if you use the default OpenTelemetry naming mode. Telemetry names will change:
+
 - `"entityid"` → `"entity_id"` (tags/properties)
 - `"recordcount"` → `"myapp.products.record.count"` (metrics)
 - `"myapp"` → `"MyApp"` (ActivitySource names)
 
 **Options:**
+
 1. Update dashboards to use new names (recommended)
 2. Use `NamingConvention.Legacy` to keep v3 names
 
@@ -432,6 +446,7 @@ Not in the same project. Choose one version per project. However, in a multi-pro
 ### The generator isn't producing any code
 
 **Check:**
+
 1. Interface has a class-level attribute (`[ActivitySource]`, `[Logger]`, or `[Meter]`)
 2. Methods have appropriate method-level attributes
 3. Interface is not generic (generics aren't supported)
@@ -445,6 +460,7 @@ See the [Diagnostics](./Diagnostics) page for a complete list of diagnostic code
 ### Generated code doesn't compile
 
 **Common causes:**
+
 1. Missing NuGet packages (`Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.DependencyInjection`)
 2. Wrong parameter types on methods
 3. Incorrect use of attributes
@@ -455,6 +471,7 @@ Check the Error List for specific compilation errors.
 ### IntelliSense isn't showing the generated implementation
 
 **Solutions:**
+
 1. Rebuild the project
 2. Restart Visual Studio / IDE
 3. Close and reopen files
@@ -482,6 +499,7 @@ public async Task ProcessAsync(int id)
 ### Does using a source generator impact performance?
 
 No runtime performance impact! The code is generated at compile time, not runtime. The generated code:
+
 - Uses aggressive inlining (`[MethodImpl(MethodImplOptions.AggressiveInlining)]`)
 - Avoids allocations where possible
 - Is as fast as hand-written code
@@ -489,6 +507,7 @@ No runtime performance impact! The code is generated at compile time, not runtim
 ### Are there any allocations?
 
 Minimal allocations:
+
 - Activities are pooled by the framework
 - Log state is struct-based in Generation v2
 - Metric instruments are created once and reused
@@ -498,6 +517,7 @@ Minimal allocations:
 ### Can I customize the generated code?
 
 Not directly, but you can:
+
 1. Use `[Exclude]` and implement methods manually in a partial class
 2. Control naming via `[TelemetryGeneration]` attribute
 3. Request features via GitHub issues
@@ -511,6 +531,7 @@ The source generator itself works with AOT. However, generated code may use refl
 Yes! The generated classes are internal by default, so they won't leak to consumers. You can expose the interface and consumers can mock it in tests.
 
 If you need public DI registration:
+
 ```csharp
 [TelemetryGeneration(DependencyInjectionClassIsPublic = true)]
 ```
@@ -543,6 +564,7 @@ mockTelemetry.Verify(x => x.ProcessingOrder(orderId, customerName), Times.Once);
 ### How do I report a bug?
 
 Open an issue on [GitHub Issues](https://github.com/purview-dev/purview-telemetry-sourcegenerator/issues) with:
+
 1. Version of the package
 2. .NET version
 3. Minimal reproducible example
@@ -552,6 +574,7 @@ Open an issue on [GitHub Issues](https://github.com/purview-dev/purview-telemetr
 ### How do I request a feature?
 
 Open an issue on [GitHub Issues](https://github.com/purview-dev/purview-telemetry-sourcegenerator/issues) with:
+
 1. Description of the feature
 2. Use case / problem it solves
 3. Example of how you'd like to use it

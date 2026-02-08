@@ -55,6 +55,7 @@ interface IOrderTelemetry
 ```
 
 **Usage:**
+
 ```csharp
 // Single method call emits 3 telemetry types!
 using var activity = telemetry.ProcessingOrder(123, "Acme Corp");
@@ -75,12 +76,14 @@ using var activity = telemetry.ProcessingOrder(123, "Acme Corp");
 | Context + Log | ✅ Yes | `[Context]` + `[Trace]` |
 
 **Important Rules:**
+
 - Only **one attribute per telemetry family** is allowed per method
 - Activities: Use ONE of `[Activity]`, `[Event]`, or `[Context]`
 - Logging: Use ONE of `[Log]`, `[Trace]`, `[Debug]`, `[Info]`, `[Warning]`, `[Error]`, `[Critical]`
 - Metrics: Use ONE of `[Counter]`, `[AutoCounter]`, `[Histogram]`, `[UpDownCounter]`, or Observable variants
 
 **Invalid Examples:**
+
 ```csharp
 // ERROR TSG1002: Multiple activity attributes
 [Activity]
@@ -145,6 +148,7 @@ public enum Targets
 ```
 
 **Usage:**
+
 ```csharp
 // Exclude from multiple targets
 [ExcludeTargets(Targets.Activities | Targets.Metrics)]

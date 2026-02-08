@@ -174,6 +174,7 @@ There are no properties on this attribute.
 Used to mark a parameter as the status description for an Activity Event. This is typically used with events that set an error status code.
 
 **Usage:**
+
 ```csharp
 [ActivitySource("MyApp")]
 interface IMyTelemetry

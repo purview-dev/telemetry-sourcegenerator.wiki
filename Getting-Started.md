@@ -23,7 +23,7 @@ dotnet add package Purview.Telemetry.SourceGenerator --version 4.0.0-prerelease.
 ```xml
 <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.1">
   <PrivateAssets>all</PrivateAssets>
-  <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+  <IncludeAssets>analyzers</IncludeAssets>
 </PackageReference>
 ```
 
@@ -359,10 +359,12 @@ Generated files will appear in `obj/Debug|Release/generated/Purview.Telemetry.So
 ### Build Errors
 
 **"Type or namespace 'ActivitySourceAttribute' could not be found"**
+
 - Ensure you added `using Purview.Telemetry;` (v4) or correct namespace (v3)
 - Check that the NuGet package is installed correctly
 
 **"No implementation found for interface"**
+
 - Verify the interface has required attributes (`[ActivitySource]`, `[Logger]`, or `[Meter]`)
 - Check that methods have appropriate method-level attributes
 - Rebuild the project to trigger source generation
@@ -370,16 +372,19 @@ Generated files will appear in `obj/Debug|Release/generated/Purview.Telemetry.So
 ### Runtime Issues
 
 **"ActivitySource not producing traces"**
+
 - Ensure you've called the `Add{InterfaceName}()` DI registration method
 - Configure OpenTelemetry to listen to your ActivitySource name
 - Check that your tracing exporter is configured correctly
 
 **"Logs not appearing"**
+
 - Verify `ILogger` is configured in your application
 - Check log level filters aren't excluding your log messages
 - Ensure DI registration was called
 
 **"Metrics not collected"**
+
 - Configure a metrics exporter in your application
 - Verify the Meter name matches what your collector expects
 - Check that metrics are being recorded with valid measurement values

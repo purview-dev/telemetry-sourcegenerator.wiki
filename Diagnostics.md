@@ -94,6 +94,7 @@ This page lists all diagnostic codes emitted by the Purview Telemetry Source Gen
 **Problem:** Using multiple generation targets without explicit method attributes.
 
 **Solution:**
+
 ```csharp
 // Bad - inference not supported with multi-target
 [ActivitySource("MyApp")]
@@ -122,6 +123,7 @@ interface IMyTelemetry
 **Problem:** Multiple methods with the same name.
 
 **Solution:**
+
 ```csharp
 // Bad
 interface IMyTelemetry
@@ -149,12 +151,13 @@ interface IMyTelemetry
 **Problem:** Scoped log doesn't return `IDisposable?`.
 
 **Solution:**
+
 ```csharp
 // Bad
 [Logger]
 interface IMyTelemetry
 {
-    [Info]
+    [Log]
     void ProcessingScope(int id);  // ERROR: Should return IDisposable?
 }
 
@@ -162,7 +165,7 @@ interface IMyTelemetry
 [Logger]
 interface IMyTelemetry
 {
-    [Info]
+    [Log]
     IDisposable? ProcessingScope(int id);  // Scoped log
 }
 ```
@@ -172,6 +175,7 @@ interface IMyTelemetry
 **Problem:** Activity not returned or Event doesn't accept Activity parameter.
 
 **Solution:**
+
 ```csharp
 // Bad
 [ActivitySource("MyApp")]
@@ -201,6 +205,7 @@ interface IMyTelemetry
 **Problem:** AutoCounter with measurement parameter.
 
 **Solution:**
+
 ```csharp
 // Bad
 [Meter]
