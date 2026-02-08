@@ -2,38 +2,61 @@
 
 Generates [`ActivitySource`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [`ILogger`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.ilogger), and [`Metrics`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based telemetry from methods you define on an interface.
 
+**Current Version:** 4.0.0-prerelease.1
+
 This approach allows for:
 
-- Faster iteration cycles - simply create the method on your interface and the implementation will be automatically generated
-- Easy mocking/ substitution for testing - a full sample project, including tests can be found [here](https://github.com/kjldev/purview-telemetry-sourcegenerator/tree/main/samples/SampleApp)
-- Built-in dependency injection helper generation
+- **Zero boilerplate** - define methods on an interface, get full telemetry implementation generated
+- **Multi-target generation** - generate Activities, Logging, and Metrics from a single interface
+- **Testable** - easy mocking/substitution for unit testing ([sample project](https://github.com/kjldev/purview-telemetry-sourcegenerator/tree/main/samples/SampleApp))
+- **DI-ready** - automatic dependency injection registration helpers
+- **OpenTelemetry-aligned** - defaults to OpenTelemetry semantic conventions for better observability
 
-Use the latest version available on [NuGet](https://www.nuget.org/packages/Purview.Telemetry.SourceGenerator/), which supports the following frameworks:
+## Supported Frameworks
 
-- .NET Framework 4.7.2, or higher
+- .NET Framework 4.8 or higher
 - .NET 8 or higher
 
-For more information see:
+## Documentation
 
-- [Activities](./Activities) generation target
-- [Logging](./Logging) generation target
-  - Newer [Generation v2](./Logging-Generation-v2)
-  - Previous [Generation v1](./Logging-Generation-v1)
-- [Metrics](./Metrics) generation target
-- [Multi-Targeting](./Multi-Targeting) information
-- [Generation](./Generation) options
-- [Generated Output](./Generated-Output) examples
-- [Diagnostics](./Diagnostics)
-- [Sample Application](./Sample-Application)
+### Getting Started
 
-You can also see a list of the breaking changes between major versions [here](./Breaking-Changes).
+- **[Getting Started](./Getting-Started)** - Quick start guide with practical examples
+- **[Sample Application](./Sample-Application)** - Full .NET Aspire demo application
+
+### Core Features
+
+- **[Activities](./Activities)** - Distributed tracing generation with ActivitySource
+- **[Logging](./Logging)** - Structured logging generation with ILogger
+  - [Generation v2](./Logging-Generation-v2) - Default mode with Microsoft.Extensions.Telemetry.Abstractions
+  - [Generation v1](./Logging-Generation-v1) - Legacy high-performance logging mode
+- **[Metrics](./Metrics)** - Metrics generation (Counters, Histograms, Observables)
+- **[Multi-Targeting](./Multi-Targeting)** - Combine Activities + Logging + Metrics in one interface
+
+### Configuration
+
+- **[Generation Options](./Generation)** - Control class names, DI, and code generation
+- **[TagAttribute](./TagAttribute)** - Adding tags/properties to telemetry
+- **[Generated Output](./Generated-Output)** - Examples of generated code
+
+### Reference
+
+- **[FAQ](./FAQ)** - Frequently asked questions and troubleshooting
+- **[Diagnostics](./Diagnostics)** - Analyzer warnings and errors
+- **[Breaking Changes](./Breaking-Changes)** - Migration guide for v3 → v4 and earlier versions
+
+## Migration & Breaking Changes
+
+**Upgrading from v3?** See the [Breaking Changes](./Breaking-Changes) guide for:
+- [Namespace Consolidation](./Breaking-Changes#namespace-consolidation) - All attributes now in `Purview.Telemetry`
+- [OpenTelemetry-Aligned Naming](./Breaking-Changes#opentelemetry-aligned-naming) - New default naming conventions
 
 All marker attributes are generated as conditional, meaning they will not be present in your build. However, you can define `PURVIEW_TELEMETRY_ATTRIBUTES` as a build constant to retain them. They are generated as internal to avoid exposing them outside of the assembly.
 
 Reference in your `.csproj` or `Directory.Build.props` file:
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="3.2.0">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.1">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
 </PackageReference>

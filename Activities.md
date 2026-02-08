@@ -1,8 +1,15 @@
 ## Basics
 
-The types are hosted within the `Purview.Telemetry.Activities` namespace, with the exception of the `TagAttribute` which is defined within `Purview.Telemetry`.
+> [!IMPORTANT]
+> **v4 Update:** All attributes are now in the unified `Purview.Telemetry` namespace. See [Breaking Changes](./Breaking-Changes#namespace-consolidation) for migration details.
 
-To signal an interface for activity target generation, decorate the interface with the `ActivitySourceAttribute`. By default the activity source name is set to name of the assembly (lowercased), however you can override this on the interface or assembly level:
+All activity-related attributes are hosted within the `Purview.Telemetry` namespace.
+
+To signal an interface for activity target generation, decorate the interface with the `ActivitySourceAttribute`. 
+
+### ActivitySource Naming
+
+In v4, the activity source name defaults to the assembly name with casing preserved (OpenTelemetry convention). You can override this on the interface or assembly level:
 
 - Interface: `ActivitySourceAttribute.Name`
 - Assembly: `ActivitySourceGenerationAttribute.Name`
