@@ -59,7 +59,7 @@ Reference in your `.csproj` or `Directory.Build.props` file:
 ```xml
 <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.1">
   <PrivateAssets>all</PrivateAssets>
-  <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+  <IncludeAssets>analyzers</IncludeAssets>
 </PackageReference>
 ```
 
