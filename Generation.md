@@ -27,7 +27,7 @@ v4 introduces configurable naming conventions for generated telemetry. The defau
 ```csharp
 public enum NamingConvention
 {
-    Legacy = 0,          // v3 behavior: lowercase, smashed compounds
+    Legacy = 0,          // v3 behaviour: lowercase, smashed compounds
     OpenTelemetry = 1    // v4 default: OTel conventions (dot.separated, snake_case)
 }
 ```

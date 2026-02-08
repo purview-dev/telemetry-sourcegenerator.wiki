@@ -2,7 +2,7 @@
 
 Generates [`ActivitySource`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitysource), [`ILogger`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.ilogger), and [`Metrics`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) based telemetry from methods you define on an interface.
 
-**Current Version:** 4.0.0-prerelease.1
+**Current Version:** 4.0.0-prerelease.2
 
 This approach allows for:
 
@@ -57,7 +57,7 @@ All marker attributes are generated as conditional, meaning they will not be pre
 Reference in your `.csproj` or `Directory.Build.props` file:
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.1">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.2">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>analyzers</IncludeAssets>
 </PackageReference>
