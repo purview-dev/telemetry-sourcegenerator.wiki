@@ -100,7 +100,7 @@ v4 defaults to **OpenTelemetry semantic conventions** for generated telemetry na
 #### What Changed
 
 | Telemetry Type | v3 Behaviour | v4 Default (OpenTelemetry) | Example Change |
-|----------------|-------------|----------------------------|----------------|
+| --- | --- | --- | --- |
 | **ActivitySource Name** | Assembly name lowercased | Assembly name casing preserved | `"myapp"` → `"MyApp"` |
 | **Activity Names** | Method name lowercased | Method name casing preserved | `"getentity"` → `"GetEntity"` |
 | **Tag/Baggage Keys** | Lowercased, smashed compounds | snake_case with underscores | `"entityid"` → `"entity_id"` |

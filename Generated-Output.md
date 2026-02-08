@@ -2,12 +2,13 @@
 
 Each generated target (Activity, Logging, Metrics) will produce a partial class implementing its part of the output, plus an additional class for the Dependency Injection integration.
 
+> [!IMPORTANT]
+> **v4 Update:** All attributes are now in the unified `Purview.Telemetry` namespace. The examples below show v4 usage.
+
 If we take the example from the[`README.md`](https://github.com/kjldev/purview-telemetry-sourcegenerator/blob/main/README.md):
 
 ```csharp
-using Purview.Telemetry.Activities;
-using Purview.Telemetry.Logging;
-using Purview.Telemetry.Metrics;
+using Purview.Telemetry;
 using System.Diagnostics;
 
 [ActivitySource]
