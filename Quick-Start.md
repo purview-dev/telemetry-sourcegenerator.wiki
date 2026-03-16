@@ -14,20 +14,20 @@ Add the NuGet package to your project:
 ### Option A: .NET CLI
 
 ```bash
-dotnet add package Purview.Telemetry.SourceGenerator --version 4.0.0-prerelease.2
+dotnet add package Purview.Telemetry.SourceGenerator --version 4.0.0-prerelease.6
 ```
 
 ### Option B: Package Manager Console
 
 ```powershell
-Install-Package Purview.Telemetry.SourceGenerator -Version 4.0.0-prerelease.2
+Install-Package Purview.Telemetry.SourceGenerator -Version 4.0.0-prerelease.6
 ```
 
 ### Option C: Edit .csproj directly
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.2">
+  <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.6">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>analyzers</IncludeAssets>
   </PackageReference>
@@ -367,7 +367,7 @@ obj/Debug/net8.0/generated/Purview.Telemetry.SourceGenerator/
 
 You'll find:
 
-- `{NamespaceOrderServiceTelemetryCore.Activity.g.cs` - Activity implementation
+- `{Namespace}.OrderServiceTelemetryCore.Activity.g.cs` - Activity implementation
 - `{Namespace}.OrderServiceTelemetryCore.Logging.g.cs` - Logging implementation
 - `{Namespace}.OrderServiceTelemetryCore.Metric.g.cs` - Metrics implementation
 - `{Namespace}.OrderServiceTelemetryCoreDIExtension.DependencyInjection.g.cs` - DI registration
@@ -492,7 +492,7 @@ void LogItems([ExpandEnumerable(maximumValueCount: 100)] string[] items);
 - **[Sample Application](./Sample-Application)** - Full .NET Aspire sample with all features
 - **[Breaking Changes](./Breaking-Changes)** - Migrating from v3 to v4
 - **[Migration Guides](./Migration-From-ILogger)** - Migrate from manual ILogger or ActivitySource
-- **[API Reference](./API-Reference)** - Complete attribute reference
+- **[Activities](./Activities)**, **[Logging](./Logging)**, **[Metrics](./Metrics)** - Complete per-telemetry-type attribute reference
 
 ## Need Help?
 

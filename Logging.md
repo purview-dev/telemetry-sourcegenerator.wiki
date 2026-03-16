@@ -10,13 +10,13 @@ The generated log implementations more closely resembles the output from the [`M
 
 These include the ability to generate a `MessageTemplate` dynamically, and enumerate a capture elements in an array/ `IEnumerable`.
 
-You can opt-out of this new type of generation by explicitly setting by setting `LoggingAttribute.DisableMSLoggingTelemetryGeneration` to `false` on your interface definition, or by setting `LoggerGenerationAttribute.DisableMSLoggingTelemetryGeneration` to `false` at the assembly level.
+You can control the generation mode via the `GenerationMode` property on `[LoggerAttribute]` (per-interface) or `[LoggerGenerationAttribute]` (assembly-level). Set `LoggerGenerationMode.V1` to force v1 generation, or `LoggerGenerationMode.V2` to force v2. The default `Auto` selects the best mode per method based on parameters.
 
 More details can be found in the [Generation v2](./Logging-Generation-v2) page.
 
 ### Generation v1
 
-This is the default generation method when [`Microsoft.Extensions.Telemetry.Abstractions`](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry.Abstractions) package is **not** referenced, or when `DisableMSLoggingTelemetryGeneration` is set to true `true` on either `LoggingAttribute` or `LoggerGenerationAttribute`.
+This is the default generation method when the [`Microsoft.Extensions.Telemetry.Abstractions`](https://www.nuget.org/packages/Microsoft.Extensions.Telemetry.Abstractions) package is **not** referenced, or when `GenerationMode` is set to `LoggerGenerationMode.V1` on `[LoggerAttribute]` or `[LoggerGenerationAttribute]`.
 
 This type of generation utilises the older-style [High-performance logging](https://learn.microsoft.com/en-us/dotnet/core/extensions/high-performance-logging).
 

@@ -52,6 +52,7 @@ Used to define the log entry details on a method.
 | MessageTemplate | `string?` | Defines the template used to populate the log entry method. If one is not specified, it will automatically be generated based on the prefixes and the available parameters. Also available on construction. Defaults to `null`. |
 | EventId | `int?` | Used when generating the [EventId](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.eventid). Also available on construction. Defaults to `null`. One will be generated if one is not supplied. |
 | Name | `string?` | The name of the log entry, if one is not defined then the name of the method is used. Also available on construction. Defaults to `null`. |
+| GenerationMode | `LoggerGenerationMode` | Optional. Per-method override for the generation mode. `Auto` (default) inherits from the interface-level `[LoggerAttribute].GenerationMode`. Use `V1` to force [Generation v1](./Logging-Generation-v1) or `V2` to force [Generation v2](./Logging-Generation-v2) for this method specifically. |
 
 ### LoggerAttribute
 
@@ -62,7 +63,7 @@ Used to enrol an interface in the source generation process.
 | DefaultLevel | [Microsoft.Extensions.Logging.LogLevel](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loglevel) | Determines the default level to use when one is not provided. Also available on construction. Defaults to `Information`. |
 | CustomPrefix | `string?` | Used when generating the log entry name's prefix. If this is set, the `PrefixType` is automatically set to `Custom`. Also available on construction. Defaults to `null`. |
 | PrefixType | `LogPrefixType` | Determines the type of prefix to use when generating the log entry name. Defaults to `Default`. |
-| DisableMSLoggingTelemetryGeneration | `bool` | Determines if the Generation v2 style of log generation is enabled or disabled. This defaults to `true`. |
+| GenerationMode | `LoggerGenerationMode` | Controls which generation mode is used for all log methods on this interface. `Auto` (default) selects the best mode per method. Use `V1` to force [Generation v1](./Logging-Generation-v1) or `V2` to force [Generation v2](./Logging-Generation-v2) for all methods. Can be overridden per-method via `[LogAttribute].GenerationMode`. |
 
 ### LoggerGenerationAttribute
 
@@ -71,7 +72,8 @@ Used to control defaults at the assembly level.
 | Name | Type | Description |
 | --- | --- | --- |
 | DefaultLevel | [Microsoft.Extensions.Logging.LogLevel](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loglevel) | Determines the default level to use when one is not provided. Also available on construction. Defaults to `Information`. |
-| DisableMSLoggingTelemetryGeneration | `bool` | Determines if the Generation v2 style of log generation is enabled or disabled across the assembly. This defaults to `true`. |
+| GenerationMode | `LoggerGenerationMode` | Controls which generation mode is used for all log methods in the assembly. `Auto` (default) selects the best mode per method. Can be overridden per-interface via `[LoggerAttribute].GenerationMode` or per-method via `[LogAttribute].GenerationMode`. |
+| DefaultPrefixType | `LogPrefixType` | Specifies the default prefix type for all log entries in the assembly. Defaults to `Default`. |
 
 ### LogPrefixType
 

@@ -2,11 +2,11 @@
 
 The sample app shows a basic usage of an a [multi-target](./Multi-Targeting) telemetry interface for a weather-reporting service hosted in .NET Aspire Host.
 
-There is also a basic series of Unit-tests showing who to assert against the telemetry being called with specific
+There is also a basic series of unit tests in `SampleApp.APIService.UnitTests` demonstrating how to assert against telemetry calls with specific parameters.
 
 ### Running the Dashboard and Viewing Telemetry
 
-To use application and view it's telemetry, simply open the solution and run the .NET Aspire `Sample.AppHost` project. Once loaded, you can click the link in the endpoint column of the running application to load a [Scalar](https://scalar.com/)-based UI where you can interact with the application.
+To use application and view it's telemetry, simply open the solution and run the .NET Aspire `SampleApp.AppHost` project. Once loaded, you can click the link in the endpoint column of the running application to load a [Scalar](https://scalar.com/)-based UI where you can interact with the application.
 
 | Step | Image |
 | --- | --- |

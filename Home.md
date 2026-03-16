@@ -44,6 +44,7 @@ This approach allows for:
 - **[FAQ](./FAQ)** - Frequently asked questions and troubleshooting
 - **[Diagnostics](./Diagnostics)** - Analyzer warnings and errors
 - **[Breaking Changes](./Breaking-Changes)** - Migration guide for v3 → v4 and earlier versions
+- **[Performance](./Performance)** - Full cross-runtime benchmark results
 
 ## Migration & Breaking Changes
 

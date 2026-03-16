@@ -307,7 +307,7 @@ public enum NamingConvention
 
 #### Migration Checklist
 
-- [ ] Update package reference to v4.0.0-prerelease.1
+- [ ] Update package reference to v4.0.0-prerelease.6
 - [ ] Consolidate namespace imports to `using Purview.Telemetry;`
 - [ ] **Decide on naming convention:**
   - [ ] **Option A:** Keep OpenTelemetry naming (default) - update dashboards/queries

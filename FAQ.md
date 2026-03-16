@@ -36,7 +36,7 @@ Yes! Version 4 defaults to OpenTelemetry semantic conventions for generated name
 Add the NuGet package to your `.csproj`:
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.1">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.6">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>analyzers</IncludeAssets>
 </PackageReference>
