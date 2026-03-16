@@ -10,16 +10,18 @@ The solution lives in [`samples/SampleApp/`](https://github.com/kjldev/purview-t
 | --- | --- |
 | `SampleApp.AppHost` | .NET Aspire orchestrator — wires up all resources and the Aspire dashboard |
 | `SampleApp.APIService` | RESTful weather API backend; contains the primary telemetry interfaces |
-| `SampleApp.Web` | Blazor Server frontend that calls the API and has its own HTTP client telemetry |
+| `SampleApp.Web` | Blazor Server frontend that calls the API with its own HTTP client telemetry |
 | `SampleApp.Shared` | Shared `WeatherForecast` DTO used by both API and frontend |
 | `SampleApp.ServiceDefaults` | Common Aspire service defaults (OpenTelemetry, health checks, resilience) |
-| `SampleApp.APIService.UnitTests` | Unit tests demonstrating how to mock and assert against generated telemetry interfaces |
+| `SampleApp.APIService.UnitTests` | Unit tests demonstrating how to mock and assert generated telemetry interfaces |
 
 ### Telemetry Interfaces
 
 There are three generated telemetry interfaces across the solution:
 
-**`IEntityStoreTelemetry`** (`SampleApp.APIService`) — the interface from the [Quick Start](./Quick-Start) guide; shows the full [multi-target](./Multi-Targeting) pattern with Activity + Logging + Metrics on a single method:
+---
+
+**`IEntityStoreTelemetry`** (`SampleApp.APIService`, global namespace) — a standalone demo interface matching the [Quick Start](./Quick-Start) guide. It is included in the project as a reference example and is **not wired into the app's HTTP endpoints**. See [Generated Output](./Generated-Output) for the code it produces.
 
 ```csharp
 [ActivitySource]
@@ -47,7 +49,9 @@ interface IEntityStoreTelemetry
 }
 ```
 
-**`IWeatherServiceTelemetry`** (`SampleApp.APIService.Services`) — the primary telemetry for the weather service; demonstrates more advanced patterns including enumerable expansion and `[ExcludeTargets]`:
+---
+
+**`IWeatherServiceTelemetry`** (`SampleApp.APIService.Services`) — the primary telemetry for the weather service backend. Registered via `builder.Services.AddWeatherServiceTelemetry()` and injected into `WeatherService`. Demonstrates the full range of multi-target patterns:
 
 ```csharp
 [ActivitySource]
@@ -55,28 +59,47 @@ interface IEntityStoreTelemetry
 [Meter]
 public interface IWeatherServiceTelemetry
 {
+    // MULTI-TARGET: starts Activity + logs Trace
     [Activity(ActivityKind.Client)]
     [Trace]
     Activity? GettingWeatherForecast([Baggage] string someRandomBaggageInfo, int requestedCount);
 
+    // SINGLE-TARGET: adds ActivityEvent
     [Event]
     void ForecastReceived(Activity? activity, int minTempInC, int maxTempInC);
 
+    // SINGLE-TARGET: adds ActivityEvent with Error status
+    [Event(ActivityStatusCode.Error)]
+    void FailedToRetrieveForecast(Activity? activity, Exception ex);
+
+    // SINGLE-TARGET: adds ActivityEvent with Ok status
+    [Event(ActivityStatusCode.Ok)]
+    void TemperaturesReceived(Activity? activity, TimeSpan elapsed);
+
+    // MULTI-TARGET: increments counter + logs Warning + adds ActivityEvent
     [AutoCounter]
     [Warning]
     [Event]
     void ItsTooCold(Activity? activity, int minTempInC, int tooColdCount);
 
+    // SINGLE-TARGET: histogram per temperature reading
     [Histogram]
     void HistogramOfTemperature(int temperature);
 
+    // MULTI-TARGET: logs Error + increments counter (no Activity parameter)
     [Error]
     [AutoCounter]
     void RequestedCountIsOutOfRange(int requestCount);
+
+    // SINGLE-TARGET: Info log with enumerable expansion (up to 100 items)
+    [Info]
+    void TemperaturesWithinRange([ExpandEnumerable(maximumValueCount: 100)] int[] temperaturesInC);
 }
 ```
 
-**`IWeatherAPIClientTelemetry`** (`SampleApp.Web.Clients`) — telemetry for the Blazor frontend's HTTP client; uses `[ExcludeTargets]` to prevent certain parameters appearing in specific telemetry targets:
+---
+
+**`IWeatherAPIClientTelemetry`** (`SampleApp.Web.Clients`) — telemetry for the Blazor frontend's typed `HttpClient`. Registered via `builder.Services.AddWeatherAPIClientTelemetry()` and injected into `WeatherAPIClient`. Uses `[ExcludeTargets]` to prevent parameters appearing in specific telemetry targets, and `[ExpandEnumerable]` to log response items individually:
 
 ```csharp
 [ActivitySource]
@@ -84,17 +107,35 @@ public interface IWeatherServiceTelemetry
 [Meter(InstrumentPrefix = "weather")]
 public interface IWeatherAPIClientTelemetry
 {
+    // MULTI-TARGET: starts Activity (Client kind) + logs Info + increments counter
     [Activity(ActivityKind.Client)]
     [Info]
     [AutoCounter]
     Activity? GetWeatherForecasts(int? count);
 
+    // MULTI-TARGET: adds ActivityEvent + logs Error + increments counter
+    // count excluded from Activities (Exception already carries the context)
     [Event]
     [Error]
     [AutoCounter]
     void FailedToGetForecast(Activity? activity, Exception ex,
         [ExcludeTargets(Targets.Activities)] int? count);
 
+    // SINGLE-TARGET: adds ActivityEvent with HTTP status details
+    [Event]
+    void RequestComplete(Activity? activity, HttpStatusCode statusCode, bool isSuccessStatusCode);
+
+    // SINGLE-TARGET: increments success counter
+    [AutoCounter]
+    void RequestSuccess();
+
+    // MULTI-TARGET: adds ActivityEvent + logs Warning
+    [Event]
+    [Warning]
+    void NoForecastsRecieved(Activity? activity);
+
+    // MULTI-TARGET: adds ActivityEvent with Ok status + logs Debug
+    // forecasts excluded from Activities (large enumerable, not suitable for tags)
     [Event(ActivityStatusCode.Ok)]
     [Debug]
     void ForecastsRecieved(Activity? activity, int forecastCount,
@@ -102,63 +143,159 @@ public interface IWeatherAPIClientTelemetry
 }
 ```
 
+### Request Flow
+
+When the user clicks **Load Weather** in the Blazor frontend, telemetry is generated at two hops:
+
+**Hop 1 — `SampleApp.Web` (Blazor frontend → HTTP request)**
+
+```
+WeatherAPIClient.GetWeatherForecastsAsync(count)
+  telemetry.GetWeatherForecasts(count)           → starts Activity + logs Info + increments counter
+  GET /weatherforecast/{count}  ──────────────────────────────────────────► SampleApp.APIService
+  telemetry.RequestComplete(activity, statusCode, isSuccess)  ← on response
+  telemetry.RequestSuccess()                     → increments counter (on success)
+  telemetry.ForecastsRecieved(activity, ...)     → adds ActivityEvent (Ok) + logs Debug
+  — on error:
+  telemetry.FailedToGetForecast(activity, ex, count)  → adds event + logs Error + increments counter
+```
+
+**Hop 2 — `SampleApp.APIService` (API request handling)**
+
+```
+WeatherService.GetWeatherForecastsAsync(requestCount)
+  — validation failure path (count < 5 or > 20):
+  telemetry.RequestedCountIsOutOfRange(requestCount)  → logs Error + increments counter
+
+  — success path:
+  telemetry.GettingWeatherForecast(guid, requestCount)    → starts Activity + logs Trace
+    foreach forecast: telemetry.HistogramOfTemperature(temp)  → records histogram
+    telemetry.ForecastReceived(activity, min, max)            → adds ActivityEvent
+    if min < -10: telemetry.ItsTooCold(activity, min, count)  → adds event + logs Warning + counter
+    else:         telemetry.TemperaturesWithinRange(temps[])   → logs Info (expanded array)
+    telemetry.TemperaturesReceived(activity, elapsed)          → adds ActivityEvent (Ok)
+
+  — simulated failure path (random ~10% chance):
+  telemetry.FailedToRetrieveForecast(activity, ex)     → adds ActivityEvent (Error) + logs Critical
+```
+
 ### Unit Testing
 
-The `SampleApp.APIService.UnitTests` project demonstrates how to unit test code that depends on generated telemetry. Since the generator works from interfaces, you simply mock the interface with any compatible mocking library:
+The `SampleApp.APIService.UnitTests` project demonstrates how to test code that depends on generated telemetry. Using [TUnit](https://tunit.dev/) + [NSubstitute](https://nsubstitute.github.io/), you mock the interface and verify calls:
 
 ```csharp
-// Using NSubstitute
+// Create a mock with NSubstitute
 static IWeatherServiceTelemetry CreateTelemetry() =>
     Substitute.For<IWeatherServiceTelemetry>();
 
-// Use the mock in the system under test
-var sut = new WeatherService(telemetry: CreateTelemetry(), ...);
+// Configure a method return value
+telemetry.GettingWeatherForecast(Arg.Any<string>(), requestCount)
+         .Returns(activity);
+
+// Verify a call was made exactly once
+telemetry.Received(1).FailedToRetrieveForecast(Arg.Is(activity), Arg.Any<Exception>());
 ```
 
-Tests are split across `WeatherServiceTests.Success.cs`, `WeatherServiceTests.Failure.cs`, and `WeatherServiceTests.Validation.cs`.
+Tests are split across:
+- `WeatherServiceTests.Success.cs` — happy path (valid count, results returned)
+- `WeatherServiceTests.Failure.cs` — simulated upstream exception
+- `WeatherServiceTests.Validation.cs` — invalid `requestCount` range
 
 ---
 
 ### Running the Dashboard and Viewing Telemetry
 
 1. Open the solution (`samples/SampleApp/SampleApp.slnx`) and run the `SampleApp.AppHost` project.
-2. The .NET Aspire dashboard opens automatically — it shows all resources: `api-service`, `web`, and a dedicated `scalar` resource.
-3. To generate telemetry, use one of two approaches:
-   - **Web Frontend**: Click the `web` resource endpoint to open the Blazor app, navigate to the Weather page, and click **Load Weather** (or trigger error scenarios).
-   - **Scalar API Docs**: Click the `scalar` resource endpoint to open the Scalar UI, then test the API endpoints directly.
+2. The .NET Aspire dashboard opens automatically. It lists three running resources: `api-service`, `web`, and `scalar`.
+3. To generate telemetry, use either approach:
+   - **Web Frontend** — click the `web` resource endpoint, navigate to the **Weather** page, and click **Load Weather** (or use the error scenario buttons).
+   - **Scalar API Docs** — click the `scalar` resource endpoint to open the Scalar UI and call the API directly.
 
-| Step | Image |
-| --- | --- |
-| The Aspire dashboard shows all resources — `api-service`, `web`, and `scalar`. Click any endpoint link. | ![.NET Aspire Dashboard showing the running application](./assets/AppHostEndpointView.png) |
-| In the Scalar UI, scroll to the endpoint you want to test and click **Test Request**. | ![Showing the Scalar Endpoint view](./assets/ScalarEndpointView.png) |
-| Press the ![Scalar Play Button](./assets/ScalarPlayButtonScreenShot.png) (`Play`) button several times to generate telemetry data. Use error scenarios to see failure paths. | ![Showing the Scalar Play button to send a request to the service.](./assets/ScalarPlayButton.png) |
+#### Step-by-step walkthrough
 
-The resulting telemetry appears in the various sections of the Aspire dashboard:
+> 📸 **[Screenshot needed — `AppHostEndpointView`]**
+> *The Aspire dashboard Resources list showing `api-service`, `web`, and `scalar` with running status, health indicators, and endpoint links in the Endpoint column. Replace `./assets/AppHostEndpointView.png`.*
 
-| Dashboard view | Image |
-| --- | --- |
-| Failed requests visible in the resource list. | ![Failures visible in the .NET Aspire project list](./assets/AspireProjectListFailure.png) |
-| Console logs for the running service. | ![Console logs view](./assets/AspireConsoleLogsView.png) |
-| Structured logs with full property context. | ![Structured logs view](./assets/AspireStructuredLogsView.png) |
-| Distributed traces across the request path. | ![Traces view](./assets/AspireTracesView.png) |
-| Trace detail showing `Activity` spans, `ActivityEvent`s, and baggage/tag properties. | ![Activity and ActivityEvent details](./assets/AspireTracesWithEvents.png) |
-| Metrics dashboard with counters and histograms. | ![Metrics view](./assets/ApsireMetricsView.png) |
-| Histogram distribution view. | ![Metrics histogram view](./assets/AspireMetricsHistogramView.png) |
+Navigate to the `web` endpoint to open the Blazor frontend, or click the `scalar` endpoint for direct API access.
+
+> 📸 **[Screenshot needed — `WebFrontendWeatherPage`]**
+> *The Blazor frontend Weather page showing the "Load Weather" button, the forecast count input, and the error scenario buttons ("Trigger Validation Error", "Trigger Large Count Error"). This is a new screenshot — save as `./assets/WebFrontendWeatherPage.png`.*
+
+In the Scalar UI, expand the **Weather APIs** group and click the endpoint you want to test.
+
+> 📸 **[Screenshot needed — `ScalarEndpointView`]**
+> *The Scalar API reference showing the `/weatherforecast/{requestCount}` endpoint expanded with the Test Request panel visible. Replace `./assets/ScalarEndpointView.png`.*
+
+Click the **Send** (▶ Play) button several times to generate telemetry data. Use the Blazor error scenario buttons or Scalar with an out-of-range count (e.g. 1 or 25) to see failure paths.
+
+> 📸 **[Screenshot needed — `ScalarPlayButton`]**
+> *The Scalar Send/Play button highlighted, ready to fire a request. Replace `./assets/ScalarPlayButton.png` and `./assets/ScalarPlayButtonScreenShot.png` (the small inline icon).*
+
+#### Telemetry in the Aspire dashboard
+
+After generating some traffic, explore each tab in the Aspire dashboard:
+
+> 📸 **[Screenshot needed — `AspireProjectListFailure`]**
+> *The Aspire dashboard Resources list after triggering failures — red error badge on `api-service` and/or `web`, showing that errors are surfaced immediately at the resource level. Replace `./assets/AspireProjectListFailure.png`.*
+
+> 📸 **[Screenshot needed — `AspireConsoleLogsView`]**
+> *The Console Logs view for `api-service`, showing raw stdout output including startup messages and per-request log lines. Replace `./assets/AspireConsoleLogsView.png`.*
+
+> 📸 **[Screenshot needed — `AspireStructuredLogsView`]**
+> *The Structured Logs view for `api-service`, showing a table of log entries with Level, Message, and property columns (e.g. `RequestedCount`, `MinTempInC`). Replace `./assets/AspireStructuredLogsView.png`.*
+
+> 📸 **[Screenshot needed — `AspireTracesView`]**
+> *The Traces view showing a list of distributed traces. Each row spans both `web` and `api-service` hops, showing the full end-to-end duration. Replace `./assets/AspireTracesView.png`.*
+
+> 📸 **[Screenshot needed — `AspireTracesWithEvents`]**
+> *A single trace expanded to show the Activity span hierarchy: the `GetWeatherForecasts` client span from `web` wrapping the `GettingWeatherForecast` span from `api-service`, with `ActivityEvent`s (ForecastReceived, TemperaturesReceived) and baggage/tag properties visible. Replace `./assets/AspireTracesWithEvents.png`.*
+
+> 📸 **[Screenshot needed — `ApsireMetricsView`]**
+> *The Metrics view showing the generated counters and histograms: `getting-weather-forecast`, `its-too-cold`, `requested-count-is-out-of-range`, and `histogram-of-temperature` from `SampleApp.APIService.Services`, plus `get-weather-forecasts`, `failed-to-get-forecast`, `request-success` from `SampleApp.Web.Clients`. Replace `./assets/ApsireMetricsView.png`.*
+
+> 📸 **[Screenshot needed — `AspireMetricsHistogramView`]**
+> *The `histogram-of-temperature` histogram expanded to show bucket distribution and percentiles (P50, P95, P99). Replace `./assets/AspireMetricsHistogramView.png`.*
+
+---
 
 ### Viewing Generated Code
 
-The sample projects have `<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>` enabled, so generated files appear in your IDE under:
+Both projects have `<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>` enabled, so generated files appear in your IDE.
+
+**`SampleApp.APIService`** generates files for both interfaces:
 
 ```
-SampleApp.APIService/
-  obj/Release/net10.0/generated/
-    Purview.Telemetry.SourceGenerator/
-      Purview.Telemetry.SourceGenerator.TelemetrySourceGenerator/
-        SampleApp.APIService.WeatherServiceTelemetryCore.Activity.g.cs
-        SampleApp.APIService.WeatherServiceTelemetryCore.Logging.g.cs
-        SampleApp.APIService.WeatherServiceTelemetryCore.Metric.g.cs
-        SampleApp.APIService.WeatherServiceTelemetryCoreDIExtension.DependencyInjection.g.cs
-        SampleApp.APIService.TelemetryNames.g.cs
+SampleApp.APIService/obj/Release/net10.0/generated/
+  Purview.Telemetry.SourceGenerator/
+    Purview.Telemetry.SourceGenerator.TelemetrySourceGenerator/
+      EntityStoreTelemetryCore.Activity.g.cs
+      EntityStoreTelemetryCore.Logging.g.cs
+      EntityStoreTelemetryCore.Metric.g.cs
+      EntityStoreTelemetryCoreDIExtension.DependencyInjection.g.cs
+      SampleApp.APIService.Services.WeatherServiceTelemetryCore.Activity.g.cs
+      SampleApp.APIService.Services.WeatherServiceTelemetryCore.Logging.g.cs
+      SampleApp.APIService.Services.WeatherServiceTelemetryCore.Metric.g.cs
+      SampleApp.APIService.Services.WeatherServiceTelemetryCoreDIExtension.DependencyInjection.g.cs
+      SampleApp.APIService.TelemetryNames.g.cs
+```
+
+**`SampleApp.Web`** generates files for `IWeatherAPIClientTelemetry`:
+
+```
+SampleApp.Web/obj/Release/net10.0/generated/
+  Purview.Telemetry.SourceGenerator/
+    Purview.Telemetry.SourceGenerator.TelemetrySourceGenerator/
+      SampleApp.Web.Clients.WeatherAPIClientTelemetryCore.Activity.g.cs
+      SampleApp.Web.Clients.WeatherAPIClientTelemetryCore.Logging.g.cs
+      SampleApp.Web.Clients.WeatherAPIClientTelemetryCore.Metric.g.cs
+      SampleApp.Web.Clients.WeatherAPIClientTelemetryCoreDIExtension.DependencyInjection.g.cs
+      SampleApp.Web.TelemetryNames.g.cs
+```
+
+The `TelemetryNames.g.cs` files expose static arrays of all meter and activity source names, used in `Program.cs` to register them with OpenTelemetry:
+
+```csharp
+builder.AddServiceDefaults(TelemetryNames.MeterNames, TelemetryNames.ActivitySourceNames);
 ```
 
 See [Generated Output](./Generated-Output) for full annotated examples of the generated code.
