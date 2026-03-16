@@ -15,6 +15,32 @@ The solution lives in [`samples/SampleApp/`](https://github.com/kjldev/purview-t
 | `SampleApp.ServiceDefaults` | Common Aspire service defaults (OpenTelemetry, health checks, resilience) |
 | `SampleApp.APIService.UnitTests` | Unit tests demonstrating how to mock and assert generated telemetry interfaces |
 
+```mermaid
+flowchart TD
+    AppHost["SampleApp.AppHost\n.NET Aspire Orchestrator"]
+
+    subgraph running["Running Services"]
+        Web["SampleApp.Web\nBlazor Server Frontend"]
+        API["SampleApp.APIService\nWeather REST API"]
+        Scalar["scalar\nAPI Docs"]
+    end
+
+    subgraph libs["Shared Libraries"]
+        Defaults["SampleApp.ServiceDefaults\nOpenTelemetry · Health · Resilience"]
+        SharedLib["SampleApp.Shared\nWeatherForecast DTO"]
+    end
+
+    AppHost --> Web
+    AppHost --> API
+    AppHost --> Scalar
+    Web -->|HTTP + service discovery| API
+    Scalar -.->|API reference| API
+    Web --> Defaults
+    API --> Defaults
+    Web --> SharedLib
+    API --> SharedLib
+```
+
 ### Telemetry Interfaces
 
 There are three generated telemetry interfaces across the solution:
@@ -145,39 +171,103 @@ public interface IWeatherAPIClientTelemetry
 
 ### Request Flow
 
-When the user clicks **Load Weather** in the Blazor frontend, telemetry is generated at two hops:
+When the user clicks **Load Weather** in the Blazor frontend, telemetry is generated at two hops — once in `SampleApp.Web` as the HTTP client call is made, and once in `SampleApp.APIService` as the request is handled.
 
-**Hop 1 — `SampleApp.Web` (Blazor frontend → HTTP request)**
+#### Happy path
 
+```mermaid
+sequenceDiagram
+    actor User
+    participant Web as SampleApp.Web
+    participant CT as IWeatherAPIClientTelemetry
+    participant API as SampleApp.APIService
+    participant ST as IWeatherServiceTelemetry
+
+    User->>Web: Load Weather (count=10)
+    activate Web
+    Web->>CT: GetWeatherForecasts(count)
+    Note over CT: Activity started (Client)<br/>Info logged · Counter++
+
+    Web->>+API: GET /weatherforecast/10
+
+    API->>ST: GettingWeatherForecast(guid, count)
+    Note over ST: Activity started (Client)<br/>Trace logged
+
+    loop for each forecast
+        API->>ST: HistogramOfTemperature(tempC)
+    end
+
+    API->>ST: ForecastReceived(activity, min, max)
+    Note over ST: ActivityEvent added
+
+    alt min < -10°C
+        API->>ST: ItsTooCold(activity, min, coldCount)
+        Note over ST: ActivityEvent · Warning logged · Counter++
+    else temperatures within range
+        API->>ST: TemperaturesWithinRange(temps[])
+        Note over ST: Info logged (array expanded)
+    end
+
+    API->>ST: TemperaturesReceived(activity, elapsed)
+    Note over ST: ActivityEvent (Ok status)
+
+    API-->>-Web: 200 OK WeatherForecast[10]
+
+    Web->>CT: RequestComplete(activity, 200, true)
+    Note over CT: ActivityEvent added
+    Web->>CT: RequestSuccess()
+    Note over CT: Counter++
+    Web->>CT: ForecastsRecieved(activity, 10, forecasts)
+    Note over CT: ActivityEvent (Ok) · Debug logged
+
+    Web-->>User: display forecasts
+    deactivate Web
 ```
-WeatherAPIClient.GetWeatherForecastsAsync(count)
-  telemetry.GetWeatherForecasts(count)           → starts Activity + logs Info + increments counter
-  GET /weatherforecast/{count}  ──────────────────────────────────────────► SampleApp.APIService
-  telemetry.RequestComplete(activity, statusCode, isSuccess)  ← on response
-  telemetry.RequestSuccess()                     → increments counter (on success)
-  telemetry.ForecastsRecieved(activity, ...)     → adds ActivityEvent (Ok) + logs Debug
-  — on error:
-  telemetry.FailedToGetForecast(activity, ex, count)  → adds event + logs Error + increments counter
+
+#### Error and failure paths
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Web as SampleApp.Web
+    participant CT as IWeatherAPIClientTelemetry
+    participant API as SampleApp.APIService
+    participant ST as IWeatherServiceTelemetry
+
+    Note over User,ST: Validation failure — count out of range (e.g. count=1 or count=25)
+
+    User->>Web: Load Weather (count=1)
+    activate Web
+    Web->>CT: GetWeatherForecasts(count)
+    Note over CT: Activity started · Info logged · Counter++
+    Web->>+API: GET /weatherforecast/1
+    API->>ST: RequestedCountIsOutOfRange(1)
+    Note over ST: Error logged · Counter++
+    API-->>-Web: 422 Validation Error
+    Web->>CT: RequestComplete(activity, 422, false)
+    Web->>CT: FailedToGetForecast(activity, ex, count)
+    Note over CT: ActivityEvent · Error logged · Counter++
+    Web-->>User: display error message
+    deactivate Web
+
+    Note over User,ST: Simulated upstream failure (random ~10% of valid requests)
+
+    User->>Web: Load Weather (count=10)
+    activate Web
+    Web->>CT: GetWeatherForecasts(count)
+    Web->>+API: GET /weatherforecast/10
+    API->>ST: GettingWeatherForecast(guid, count)
+    Note over ST: Activity started · Trace logged
+    API->>ST: FailedToRetrieveForecast(activity, ex)
+    Note over ST: ActivityEvent (Error status) · Critical logged
+    API-->>-Web: 502 Problem Details
+    Web->>CT: RequestComplete(activity, 502, false)
+    Web->>CT: FailedToGetForecast(activity, ex, count)
+    Note over CT: ActivityEvent · Error logged · Counter++
+    Web-->>User: display error message
+    deactivate Web
 ```
 
-**Hop 2 — `SampleApp.APIService` (API request handling)**
-
-```
-WeatherService.GetWeatherForecastsAsync(requestCount)
-  — validation failure path (count < 5 or > 20):
-  telemetry.RequestedCountIsOutOfRange(requestCount)  → logs Error + increments counter
-
-  — success path:
-  telemetry.GettingWeatherForecast(guid, requestCount)    → starts Activity + logs Trace
-    foreach forecast: telemetry.HistogramOfTemperature(temp)  → records histogram
-    telemetry.ForecastReceived(activity, min, max)            → adds ActivityEvent
-    if min < -10: telemetry.ItsTooCold(activity, min, count)  → adds event + logs Warning + counter
-    else:         telemetry.TemperaturesWithinRange(temps[])   → logs Info (expanded array)
-    telemetry.TemperaturesReceived(activity, elapsed)          → adds ActivityEvent (Ok)
-
-  — simulated failure path (random ~10% chance):
-  telemetry.FailedToRetrieveForecast(activity, ex)     → adds ActivityEvent (Error) + logs Critical
-```
 
 ### Unit Testing
 
