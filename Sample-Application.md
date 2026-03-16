@@ -303,48 +303,26 @@ Tests are split across:
 
 #### Step-by-step walkthrough
 
-> 📸 **[Screenshot needed — `AppHostEndpointView`]**
-> *The Aspire dashboard Resources list showing `api-service`, `web`, and `scalar` with running status, health indicators, and endpoint links in the Endpoint column. Replace `./assets/AppHostEndpointView.png`.*
-
-Navigate to the `web` endpoint to open the Blazor frontend, or click the `scalar` endpoint for direct API access.
-
-> 📸 **[Screenshot needed — `WebFrontendWeatherPage`]**
-> *The Blazor frontend Weather page showing the "Load Weather" button, the forecast count input, and the error scenario buttons ("Trigger Validation Error", "Trigger Large Count Error"). This is a new screenshot — save as `./assets/WebFrontendWeatherPage.png`.*
-
-In the Scalar UI, expand the **Weather APIs** group and click the endpoint you want to test.
-
-> 📸 **[Screenshot needed — `ScalarEndpointView`]**
-> *The Scalar API reference showing the `/weatherforecast/{requestCount}` endpoint expanded with the Test Request panel visible. Replace `./assets/ScalarEndpointView.png`.*
-
-Click the **Send** (▶ Play) button several times to generate telemetry data. Use the Blazor error scenario buttons or Scalar with an out-of-range count (e.g. 1 or 25) to see failure paths.
-
-> 📸 **[Screenshot needed — `ScalarPlayButton`]**
-> *The Scalar Send/Play button highlighted, ready to fire a request. Replace `./assets/ScalarPlayButton.png` and `./assets/ScalarPlayButtonScreenShot.png` (the small inline icon).*
+| Step | Image |
+| --- | --- |
+| Open the solution and run `SampleApp.AppHost`. The Aspire dashboard shows all three running resources — `api-service`, `web`, and `scalar` — with status indicators and endpoint links. | ![.NET Aspire Dashboard showing api-service, web, and scalar resources](./assets/AppHostEndpointView.png) |
+| Navigate to the `web` endpoint to open the Blazor frontend. Go to the **Weather** page. Use the count input and **Load Weather** button, or use the error scenario buttons to trigger failure paths. | ![Blazor frontend Weather page](./assets/WebFrontendWeatherPage.png) |
+| Alternatively, click the `scalar` endpoint to open the Scalar API docs. Expand the **Weather APIs** group and click the endpoint you want to test. | ![Scalar API reference with weatherforecast endpoint expanded](./assets/ScalarEndpointView.png) |
+| Press the **Send** (▶ Play) button several times to generate telemetry. Use an out-of-range count (e.g. 1 or 25) to trigger validation failures. | ![Scalar Send button ready to fire a request](./assets/ScalarPlayButton.png) |
 
 #### Telemetry in the Aspire dashboard
 
 After generating some traffic, explore each tab in the Aspire dashboard:
 
-> 📸 **[Screenshot needed — `AspireProjectListFailure`]**
-> *The Aspire dashboard Resources list after triggering failures — red error badge on `api-service` and/or `web`, showing that errors are surfaced immediately at the resource level. Replace `./assets/AspireProjectListFailure.png`.*
-
-> 📸 **[Screenshot needed — `AspireConsoleLogsView`]**
-> *The Console Logs view for `api-service`, showing raw stdout output including startup messages and per-request log lines. Replace `./assets/AspireConsoleLogsView.png`.*
-
-> 📸 **[Screenshot needed — `AspireStructuredLogsView`]**
-> *The Structured Logs view for `api-service`, showing a table of log entries with Level, Message, and property columns (e.g. `RequestedCount`, `MinTempInC`). Replace `./assets/AspireStructuredLogsView.png`.*
-
-> 📸 **[Screenshot needed — `AspireTracesView`]**
-> *The Traces view showing a list of distributed traces. Each row spans both `web` and `api-service` hops, showing the full end-to-end duration. Replace `./assets/AspireTracesView.png`.*
-
-> 📸 **[Screenshot needed — `AspireTracesWithEvents`]**
-> *A single trace expanded to show the Activity span hierarchy: the `GetWeatherForecasts` client span from `web` wrapping the `GettingWeatherForecast` span from `api-service`, with `ActivityEvent`s (ForecastReceived, TemperaturesReceived) and baggage/tag properties visible. Replace `./assets/AspireTracesWithEvents.png`.*
-
-> 📸 **[Screenshot needed — `ApsireMetricsView`]**
-> *The Metrics view showing the generated counters and histograms: `getting-weather-forecast`, `its-too-cold`, `requested-count-is-out-of-range`, and `histogram-of-temperature` from `SampleApp.APIService.Services`, plus `get-weather-forecasts`, `failed-to-get-forecast`, `request-success` from `SampleApp.Web.Clients`. Replace `./assets/ApsireMetricsView.png`.*
-
-> 📸 **[Screenshot needed — `AspireMetricsHistogramView`]**
-> *The `histogram-of-temperature` histogram expanded to show bucket distribution and percentiles (P50, P95, P99). Replace `./assets/AspireMetricsHistogramView.png`.*
+| Dashboard view | Image |
+| --- | --- |
+| **Resources** — failed requests surface immediately as error badges on `api-service` and/or `web`. | ![Failures visible in the Aspire resource list](./assets/AspireProjectListFailure.png) |
+| **Console Logs** — raw stdout output per service, including startup messages and per-request lines. | ![Console logs view](./assets/AspireConsoleLogsView.png) |
+| **Structured Logs** — log entries with Level, Message, and all structured properties (e.g. `RequestedCount`, `MinTempInC`). | ![Structured logs view](./assets/AspireStructuredLogsView.png) |
+| **Traces** — distributed traces spanning both `web` and `api-service` hops, with full end-to-end duration. | ![Traces view](./assets/AspireTracesView.png) |
+| **Trace detail** — Activity span hierarchy with `ActivityEvent`s (ForecastReceived, TemperaturesReceived), baggage, and tag properties. | ![Activity and ActivityEvent details](./assets/AspireTracesWithEvents.png) |
+| **Metrics** — generated counters and histograms from both services: `getting-weather-forecast`, `its-too-cold`, `histogram-of-temperature`, `get-weather-forecasts`, etc. | ![Metrics dashboard view](./assets/ApsireMetricsView.png) |
+| **Histogram detail** — `histogram-of-temperature` bucket distribution and percentiles (P50, P95, P99). | ![Metrics histogram view](./assets/AspireMetricsHistogramView.png) |
 
 ---
 
