@@ -17,17 +17,17 @@ The solution lives in [`samples/SampleApp/`](https://github.com/kjldev/purview-t
 
 ```mermaid
 flowchart TD
-    AppHost["SampleApp.AppHost\n.NET Aspire Orchestrator"]
+    AppHost["SampleApp.AppHost<br/>.NET Aspire Orchestrator"]
 
     subgraph running["Running Services"]
-        Web["SampleApp.Web\nBlazor Server Frontend"]
-        API["SampleApp.APIService\nWeather REST API"]
-        Scalar["scalar\nAPI Docs"]
+        Web["SampleApp.Web<br/>Blazor Server Frontend"]
+        API["SampleApp.APIService<br/>Weather REST API"]
+        Scalar["scalar<br/>API Docs"]
     end
 
     subgraph libs["Shared Libraries"]
-        Defaults["SampleApp.ServiceDefaults\nOpenTelemetry · Health · Resilience"]
-        SharedLib["SampleApp.Shared\nWeatherForecast DTO"]
+        Defaults["SampleApp.ServiceDefaults<br/>OpenTelemetry · Health · Resilience"]
+        SharedLib["SampleApp.Shared<br/>WeatherForecast DTO"]
     end
 
     AppHost --> Web
