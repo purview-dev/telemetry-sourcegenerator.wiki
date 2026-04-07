@@ -9,19 +9,19 @@ Add the NuGet package to your project:
 ### Package Manager Console
 
 ```powershell
-Install-Package Purview.Telemetry.SourceGenerator -Version 4.0.0-prerelease.8
+Install-Package Purview.Telemetry.SourceGenerator -Version 4.0.0
 ```
 
 ### .NET CLI
 
 ```bash
-dotnet add package Purview.Telemetry.SourceGenerator --version 4.0.0-prerelease.8
+dotnet add package Purview.Telemetry.SourceGenerator --version 4.0.0
 ```
 
 ### Project File (.csproj or Directory.Build.props)
 
 ```xml
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0-prerelease.8">
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.0.0">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>analyzers</IncludeAssets>
 </PackageReference>
