@@ -141,7 +141,7 @@ Used to create a `Histogram<T>` meter.
 | Unit | `string?` | Specifies the Unit used during meter generation. Also available on construction. Defaults to `null`. |
 | Description | `string?` | Specifies the Description used during meter generation. Also available on construction. Defaults to `null`. |
 
-### UpDownAttribute
+### UpDownCounterAttribute
 
 Used to create a `UpDownCounter<T>` meter.
 

@@ -206,5 +206,7 @@ Used to determine when a method creates an `ActivityEvent`.
 | Name | Type | Description |
 | --- | --- | --- |
 | Name | `string` | Determines the name of the event. If this is not provided, the name of the method is used. Also available on construction. |
+| StatusCode | [`ActivityStatusCode`](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activitystatuscode) | Sets the status code on the Activity after the event is added. Defaults to `Unset`. Also available on construction. When set to `Error`, the status description is sourced (in order of precedence) from a `[StatusDescription]`-marked parameter, the `StatusDescription` property, the first `Exception` parameter's `Message`, or `null`. |
+| StatusDescription | `string?` | Provides a static description for the `StatusCode` when set to `Error`. Overridden by a `[StatusDescription]`-marked parameter if one is present. |
 | UseRecordExceptionRules | `bool` | Determines if the Open Telemetry [exception](https://opentelemetry.io/docs/specs/otel/trace/exceptions/) rules should be followed when one of the parameters is an `Exception`. The default is `true`. |
 | RecordExceptionAsEscaped | `bool` | Determines what value is used for the `exception.escaped` value when `UseRecordExceptionRules` is true, and an exception is present. This can also be overridden using the `EscapeAttribute` The default is `true`. |

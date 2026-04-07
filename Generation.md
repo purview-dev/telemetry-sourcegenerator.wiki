@@ -17,6 +17,8 @@ This attribute is permitted on both the assembly and interface. Although take ca
 | DependencyInjectionClassName | `string?` | `null` | Similar to `ClassName`, but explicitly sets the name of the DI class name. |
 | DependencyInjectionClassIsPublic | `bool` | `false` | Setting this to `true` will generate the DI extension class as `public`, otherwise it's `internal`. |
 | **NamingConvention** | `NamingConvention` | `OpenTelemetry` | **NEW in v4:** Specifies which naming convention to use for generated telemetry names. See [Naming Conventions](#naming-conventions) below. |
+| GenerateTelemetryNamesClass | `bool` | `true` | Controls whether a static `TelemetryNames` class is generated containing all meter and activity source names for the assembly. Useful for registering sources with OpenTelemetry (`AddServiceDefaults(TelemetryNames.MeterNames, TelemetryNames.ActivitySourceNames)`). |
+| TelemetryNamesClassName | `string?` | `null` | Optionally overrides the name of the generated `TelemetryNames` class. Defaults to `"TelemetryNames"` when `null` or empty. |
 
 ### Naming Conventions
 
