@@ -46,6 +46,10 @@ This approach allows for:
 - **[Breaking Changes](./Breaking-Changes)** - Migration guide for v3 → v4 and earlier versions
 - **[Performance](./Performance)** - Full cross-runtime benchmark results
 
+### Contributing
+
+- **[Contributing](./Contributing)** - Development setup, changeset workflow, and release process
+
 ## Migration & Breaking Changes
 
 **Upgrading from v3?** See the [Breaking Changes](./Breaking-Changes) guide for:
