@@ -21,13 +21,13 @@ This guide covers installing and configuring the Purview Telemetry Source Genera
 ### Method 1: .NET CLI (Recommended)
 
 ```bash
-dotnet add package Purview.Telemetry.SourceGenerator --version 4.1.0
+dotnet add package Purview.Telemetry.SourceGenerator --version 4.2.0
 ```
 
 ### Method 2: Package Manager Console (Visual Studio)
 
 ```powershell
-Install-Package Purview.Telemetry.SourceGenerator -Version 4.1.0
+Install-Package Purview.Telemetry.SourceGenerator -Version 4.2.0
 ```
 
 ### Method 3: Edit Project File (.csproj)
@@ -36,7 +36,7 @@ Add directly to your `.csproj` file:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+  <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>analyzers</IncludeAssets>
   </PackageReference>
@@ -53,7 +53,7 @@ For solutions with multiple projects that all need telemetry, create or edit `Di
 ```xml
 <Project>
   <ItemGroup>
-    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>analyzers</IncludeAssets>
     </PackageReference>
@@ -205,7 +205,7 @@ dotnet add package Azure.Monitor.OpenTelemetry.Exporter
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>analyzers</IncludeAssets>
     </PackageReference>
@@ -223,7 +223,7 @@ dotnet add package Azure.Monitor.OpenTelemetry.Exporter
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>analyzers</IncludeAssets>
     </PackageReference>
@@ -240,7 +240,7 @@ dotnet add package Azure.Monitor.OpenTelemetry.Exporter
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>analyzers</IncludeAssets>
     </PackageReference>
@@ -258,7 +258,7 @@ dotnet add package Azure.Monitor.OpenTelemetry.Exporter
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting" Version="8.0.0" />
-    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>analyzers</IncludeAssets>
     </PackageReference>
@@ -279,7 +279,7 @@ If your project targets multiple frameworks:
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0">
+    <PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>analyzers</IncludeAssets>
     </PackageReference>
@@ -393,10 +393,10 @@ If you're upgrading from v3.x to v4.x:
 
 ```xml
 <!-- Before -->
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0" />
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0" />
 
 <!-- After -->
-<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.1.0" />
+<PackageReference Include="Purview.Telemetry.SourceGenerator" Version="4.2.0" />
 ```
 
 ### Update Using Statements
