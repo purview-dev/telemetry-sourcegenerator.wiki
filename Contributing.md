@@ -59,7 +59,12 @@ Releases are fully automated. Once your PR is merged:
 2. Merging the Version PR triggers the CD pipeline
 3. The pipeline builds, tests, packs, and publishes a GitHub Release with NuGet artifacts
 
-See [docs/release-process.md](https://github.com/kjldev/purview-telemetry-sourcegenerator/blob/main/docs/release-process.md) for the full release process guide, including how to set up secrets and GitHub rulesets for your own fork or derived repository.
+See [docs/release-process.md](https://github.com/kjldev/purview-telemetry-sourcegenerator/blob/main/docs/release-process.md) for the full release process guide, including:
+- How to set up the bot token (GitHub App / fine-grained PAT / classic PAT)
+- GitHub ruleset configuration (branch + tag protection)
+- DSC setup scripts for all account scopes (`personal`, `org`, `enterprise`, `ghes`)
+- Immutable releases configuration
+- Troubleshooting guide
 
 ## Integration Tests and Snapshot Testing
 
